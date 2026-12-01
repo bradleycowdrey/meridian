@@ -12,14 +12,23 @@ Which photo a city shows, in this order (all apps do the same):
      "München"), spaces at the ends trimmed. The entry's zone must fit the city's: the same zone, an entry without one,
      or a zone with the same UTC offset on 2026-01-15T12:00Z and 2026-07-15T12:00Z (Asia/Calcutta =
      Asia/Kolkata); a zone the device doesn't know fits no other (Portland ME never gets Portland OR).
-  2. "towns": the city is a town of the city database inside a metro of 1M+ people (MSA level).
-     towns[key] lists [name, lat, lon, ...] for each member town of that metro; the city matches
-     the nearest member with the same name (case, accents and punctuation ignored: norm() below)
-     within 25 km. Without coordinates it matches when exactly one metro of the city's country has
-     a member of that name. The key is a built-in photo (Littleton -> denver) or a hosted plate in
-     "plates".
+  2. "towns": the city is a town of the city database. towns[key] lists [name, lat, lon, ...] for
+     each member town of the metro `key`, a metro of 1M+ people (the population counts at MSA
+     level, and a town gets a metro's photo only when it is in that MSA). The reserved key
+     "default" lists the towns that are in no such metro but lie within r km of a metro centre of
+     their own country (Boulder CO beside Denver: its own metro area, under 1M), which step 3
+     would otherwise hand that metro's photo. The city matches the nearest town with the same name
+     (case, accents and punctuation ignored: norm() below) within 25 km, whatever its key. Without
+     coordinates it matches when the towns of that name in the city's country have exactly one key
+     between them; a metro's town is in the metro centre's country (its cc), a "default" town in
+     every country that has a metro centre covering it (d <= r).
+     A match with the key "default" ends here: the city shows step 4's default scene, and step 3
+     is not tried. Any other key is a built-in photo (Littleton -> denver) or a hosted plate in
+     "plates". "default" is never a photo key: not built in, not in "plates", not in "metros".
   3. "metros": a place that is not in the database (or has no exact match) uses the nearest metro
-     centre in the same country whose radius r (km) covers it (needs coordinates).
+     centre in the same country whose radius r (km) covers it (needs coordinates). Only a town of
+     the database can opt out through "default": an unlisted hamlet beside Boulder, inside
+     Denver's r, shows Denver.
   4. Otherwise a default scene, picked by "scenes": the first rule whose zones list holds the city's
      time zone, or whose zone prefix matches, or (maxAbsLat, only with coordinates) whose |latitude|
      is at most that; the last rule has no condition. A scene is the built-in photo "scene<name>".
@@ -30,7 +39,8 @@ zone's country (WorkWeek's zone table: America/Denver -> US). Distances are have
 and "within"/"covers" include the boundary (d <= 25, d <= r).
 
 A key in towns/metros that is neither built in nor in "plates" (its photo isn't published yet) is
-skipped, so the city falls through to the next step.
+skipped, so the city falls through to the next step. This never applies to "default", which is not
+a photo waiting to be published: a "default" match stops at the default scene.
 
 "plates": hosted AI plates, downloaded once from base + key + "-day.jpg" / "-night.jpg" and placed
 by focus, focusX and top like a built-in plate. With --plates, each <key>-day.jpg/<key>-night.jpg
@@ -44,6 +54,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 INDEX = os.path.join(ROOT, 'Resources/Data/plates-remote.json')
 BASE = 'https://raw.githubusercontent.com/bradleycowdrey/meridian/plates/'
+DEFAULT = 'default'  # reserved towns key: database towns of no 1M+ metro (never a photo key)
 
 SCENES = [
     {'scene': 'mountains', 'zones': [
@@ -119,12 +130,23 @@ def main():
         r = R if R else round(min(reach.get(k, 0) + 2, 80))
         metros_out.append({'key': k, 'cc': cc, 'lat': round(la, 2), 'lon': round(lo, 2), 'r': int(r)})
 
+    # Towns: every member of a metro under its key; under DEFAULT the towns of no metro that a
+    # metro centre of their own country would otherwise catch in step 3 (only those: the other
+    # default towns reach the default scene anyway). Measured on the rounded values the apps read.
+    assert DEFAULT not in centres and DEFAULT not in builtin, f'"{DEFAULT}" is reserved'
     towns = {}
     for r in rows:
         k = r[7]
+        la, lo = round(float(r[4]), 2), round(float(r[5]), 2)
         if k == 'default':
-            continue
-        towns.setdefault(k, []).extend([r[0], round(float(r[4]), 2), round(float(r[5]), 2)])
+            covering = {m['cc'] for m in metros_out if km(la, lo, m['lat'], m['lon']) <= m['r']}
+            if r[2] not in covering:
+                continue
+            if covering != {r[2]}:
+                print(f'warning: {r[0]} ({r[2]}) is also inside a metro radius of {sorted(covering - {r[2]})}: '
+                      'without coordinates it counts as a default town there too')
+            k = DEFAULT
+        towns.setdefault(k, []).extend([r[0], la, lo])
 
     # Hosted plates
     try:
@@ -153,6 +175,7 @@ def main():
                     Image.open(src).convert('RGB').resize((1536, 512), Image.LANCZOS).save(
                         os.path.join(a.stage, f'{k}-{t}.jpg'), 'JPEG', quality=85, optimize=True)
     plates = {k: v for k, v in plates.items() if k in generated}
+    assert DEFAULT not in plates
 
     index = {
         'version': 2,
@@ -165,9 +188,10 @@ def main():
     with open(INDEX, 'w', encoding='utf-8') as f:
         json.dump(index, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
-    n_towns = sum(len(v) // 3 for v in towns.values())
+    n_towns = sum(len(v) // 3 for k, v in towns.items() if k != DEFAULT)
     print(f'{INDEX}: {len(plates)} hosted plates of {len(generated)} metros, {len(metros_out)} metro centres, '
-          f'{n_towns} towns, {os.path.getsize(INDEX) // 1024} KB')
+          f'{n_towns} towns, {len(towns.get(DEFAULT, [])) // 3} default towns inside a metro radius, '
+          f'{os.path.getsize(INDEX) // 1024} KB')
 
 
 if __name__ == '__main__':

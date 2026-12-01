@@ -76,8 +76,23 @@ class PhotoConformanceTest {
         assertEquals("denver", key("Littleton", "America/Denver", "US", null, null))
         assertEquals("denver", key("Littleton", "America/Denver", null, null, null))
         assertEquals("berlin", key("Weissensee", "Europe/Berlin", "DE", 52.55, 13.47))
-        // 3: metros, in the zone's country when the card has none.
+        assertEquals("denver", key("Aurora", "America/Denver", "US", 39.73, -104.83))
+        // 2, "default": a database town of no 1M+ metro inside a metro's radius shows its default scene, not that
+        // metro (Boulder is not Denver), with or without coordinates.
+        assertEquals("scenemountains", key("Boulder", "America/Denver", "US", 40.01, -105.27))
+        assertEquals("scenemountains", key("Boulder", "America/Denver", "US", null, null))
+        assertEquals("scenemountains", key("Layton", "America/Denver", "US", 41.06, -111.97))
+        assertEquals("sceneriver", key("Racine", "America/Chicago", "US", 42.73, -87.78))
+        assertEquals("sceneriver", key("Racine", "America/Chicago", "US", null, null))
+        assertEquals("sceneriver", key("Hamilton", "America/Toronto", "CA", 43.25, -79.85))
+        assertEquals("sceneriver", key("Hamilton", "America/Toronto", "CA", null, null))
+        assertEquals("sceneriver", key("Toyota", "Asia/Tokyo", "JP", 35.08, 137.15))
+        assertEquals("scenecoast", key("Jundiaí", "America/Sao_Paulo", "BR", -23.19, -46.88))
+        assertEquals("sceneriver", key("Jundiaí", "America/Sao_Paulo", "BR", null, null))
+        // 3: metros, in the zone's country when the card has none. Only a database town opts out through "default":
+        // a place the database doesn't know, beside Boulder and inside Denver's radius, shows Denver.
         assertEquals("denver", key("Meridian Test Hamlet", "America/Denver", null, 39.58, -105.11))
+        assertEquals("denver", key("Meridian Test Boulder Hamlet", "America/Denver", "US", 40.03, -105.25))
         // 5: scenes; a lone latitude (or one out of range) is no coordinates.
         assertEquals("scenecoast", key("Beach Village", "Asia/Manila", "PH", 10.0, 123.0))
         assertEquals("sceneriver", key("Beach Village", "Asia/Manila", "PH", 10.0, null))

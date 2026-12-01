@@ -242,12 +242,15 @@ object SkylineManifest {
      * Which picture a card shows, the same on every platform (scripts/photo-index.py):
      *  1. a built-in photo matched by the city's name ([photo]);
      *  2. plates-remote.json's "towns": a member town of the same name near the card ([lat], [lon]), or, without
-     *     coordinates, the only such town in the card's country;
+     *     coordinates, the only such town in the card's country. A town listed under "default" (a database town of no
+     *     1M+ metro that lies inside a metro's radius: Boulder beside Denver) ends it there: the default scene, and
+     *     step 3 is not tried;
      *  3. its "metros": the nearest metro centre in the card's country that covers the card's coordinates;
      *  (the card's country: [countryCode], else its zone's, WorkWeek.countryByZone; its coordinates: [lat] and [lon]
      *  together, finite and in range, else none at all: a lone latitude counts for nothing)
      *  4. the key from 2 or 3 counts only when it's built in (that photo) or a hosted plate (downloaded; its default
-     *     scene comes with it, for until it's on the phone); otherwise the next step;
+     *     scene comes with it, for until it's on the phone); otherwise the next step ("default" is no such key: it
+     *     never falls through);
      *  5. the default scene for the card's zone and latitude.
      * Reads the manifest and the index the first time: call off the main thread.
      */
@@ -259,8 +262,11 @@ object SkylineManifest {
             Math.abs(lat) <= 90 && Math.abs(lon) <= 180
         val la = if (hasCoordinates) lat else null
         val lo = if (hasCoordinates) lon else null
-        val keys = listOfNotNull(RemotePlates.townKey(city, la, lo, cc), RemotePlates.metroKey(la, lo, cc))
         val scene = RemotePlates.scene(zoneId, la)?.let { scenePhoto(context, it) }
+        val town = RemotePlates.townKey(city, la, lo, cc)
+        // A town of no metro: its default scene, whatever metro centre is near.
+        if (town == RemotePlates.DEFAULT_TOWNS) return Resolved(scene)
+        val keys = listOfNotNull(town, RemotePlates.metroKey(la, lo, cc))
         for (key in keys) {
             photoForKey(context, key)?.let { return Resolved(it) }
             RemotePlates.plate(key)?.let { return Resolved(scene, it) }
@@ -290,7 +296,8 @@ object SkylineManifest {
  * Which photo more cities show (Resources/Data/plates-remote.json, version 2, written by scripts/photo-index.py, whose
  * docstring is the contract): {"version": 2, "base": URL, "plates": [{key, name, cc, zone, focus, focusX, top,
  * night: {focus, focusX, top}}], "metros": [{key, cc, lat, lon, r}], "towns": {key: [name, lat, lon, name, lat, lon, ...]},
- * "scenes": [{scene, zones | prefix | maxAbsLat}]}. A key from towns or metros names a built-in photo (skylines.json) or a
+ * "scenes": [{scene, zones | prefix | maxAbsLat}]}. towns["default"] ([DEFAULT_TOWNS]) lists towns of no metro, which show
+ * their default scene. Any other key from towns or metros names a built-in photo (skylines.json) or a
  * hosted plate in "plates", downloaded (CityPhotos, under Download City Photos) from base + key + "-day.jpg" and
  * "-night.jpg" and placed by its focus, focusX and top exactly as a built-in AI plate. See SkylineManifest.resolve.
  */
@@ -303,8 +310,14 @@ object RemotePlates {
     /** A metro centre: [r] km around it, in country [cc]. */
     private class Metro(val key: String, val cc: String, val lat: Double, val lon: Double, val r: Double)
 
-    /** A member town of a metro ([key]). */
+    /** A member town of a metro ([key]), or a town of no metro ([key] is [DEFAULT_TOWNS]). */
     private class Town(val key: String, val lat: Double, val lon: Double)
+
+    /**
+     * The reserved "towns" key of database towns that are in no 1M+ metro but inside a metro centre's radius: a card
+     * matching one shows its default scene, and the metro centres aren't tried. Never a photo's key.
+     */
+    const val DEFAULT_TOWNS = "default"
 
     /** A default scene rule: by zone list, zone prefix or latitude (|lat| at most [maxAbsLat]); none of them: any card. */
     private class SceneRule(val scene: String, val zones: Set<String>?, val prefix: String?, val maxAbsLat: Double?)
@@ -426,8 +439,10 @@ object RemotePlates {
     }
 
     /**
-     * Step 2, "towns": with coordinates, the key of the nearest member town of the same name ([fold]) within 25 km;
-     * without, the key of a town of that name whose metro is in the card's country ([cc]), when it's the only one.
+     * Step 2, "towns": with coordinates, the key of the nearest town of the same name ([fold]) within 25 km; without,
+     * the one key the towns of that name in the card's country ([cc]) have between them (none when they have several).
+     * A metro's town is in its metro centre's country; a [DEFAULT_TOWNS] one in every country with a metro centre
+     * whose radius covers it. The key may be [DEFAULT_TOWNS]: the card shows its default scene.
      */
     fun townKey(city: String, lat: Double?, lon: Double?, cc: String?): String? {
         val name = fold(city)
@@ -438,7 +453,10 @@ object RemotePlates {
             return list.map { it to km(lat, lon, it.lat, it.lon) }.filter { it.second <= TOWN_KM }.minByOrNull { it.second }?.first?.key
         }
         if (cc == null) return null
-        val keys = list.filter { idx.ccByKey[it.key] == cc }.map { it.key }.distinct()
+        val keys = list.filter { t ->
+            if (t.key == DEFAULT_TOWNS) idx.metros.any { it.cc == cc && km(t.lat, t.lon, it.lat, it.lon) <= it.r }
+            else idx.ccByKey[t.key] == cc
+        }.map { it.key }.distinct()
         return keys.singleOrNull()
     }
 

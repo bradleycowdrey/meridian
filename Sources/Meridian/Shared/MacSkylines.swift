@@ -23,10 +23,12 @@ struct MacPhotoCredit: Identifiable, Hashable {
 ///   1. its own built-in photo, matched by name (skylines.json), as always;
 ///   2. "towns": a member town of a metro with the same name (case, accents and punctuation
 ///      ignored) within 25 km (the nearest), or, for a card without coordinates, the only such
-///      town whose metro is in the card's country;
+///      town whose metro is in the card's country. A town listed under "default" (a database
+///      town of no 1M+ metro inside a metro's radius: Boulder beside Denver) ends it there: the
+///      default scene, and step 3 is not tried;
 ///   3. "metros": the nearest metro centre in the card's country whose radius covers it;
 ///   (a key from 2 or 3 counts only when it is a built-in photo or a hosted plate in "plates";
-///   otherwise the next step is tried)
+///   otherwise the next step is tried; "default" is no such key and never falls through)
 ///   4. a default scene ("scenes": the first rule matching the zone or latitude), a built-in photo
 ///      "scene<name>" that is never matched by name.
 /// A hosted plate is downloaded once by the app (PlateDownloads) into `platesDirectory`, where the
@@ -576,8 +578,15 @@ enum MacSkylines {
         isBuiltInPhoto(key) || (remote?.base != nil && plateByKey[key] != nil)
     }
 
-    /// 2. The metro of a member town with the city's name: within 25 km of the city (the nearest),
-    /// or, without coordinates, the only such town whose metro is in the city's country.
+    /// The reserved "towns" key of database towns that belong to no metro: a city matching one
+    /// shows its default scene. Never a photo's key.
+    private static let defaultTowns = "default"
+
+    /// 2. The key of a town with the city's name: within 25 km of the city (the nearest), or,
+    /// without coordinates, the one key the towns of that name in the city's country have between
+    /// them (nil when they have several). A metro's town is in its metro centre's country; a
+    /// `defaultTowns` one in every country with a metro centre whose radius covers it. The key may
+    /// be `defaultTowns`: the city shows its default scene.
     private static func townKey(name: String, coordinates: (lat: Double, lon: Double)?, country: String?) -> String? {
         let n = townName(name)
         guard !n.isEmpty, let towns = townIndex[n], !towns.isEmpty else { return nil }
@@ -590,7 +599,12 @@ enum MacSkylines {
             return best?.key
         }
         guard let country else { return nil }
-        let keys = Set(towns.filter { metroCountry[$0.key] == country }.map(\.key))
+        let keys = Set(towns.filter { town in
+            guard town.key == defaultTowns else { return metroCountry[town.key] == country }
+            return (remote?.metros ?? []).contains {
+                $0.cc.uppercased() == country && km(town.lat, town.lon, $0.lat, $0.lon) <= $0.r
+            }
+        }.map(\.key))
         return keys.count == 1 ? keys.first : nil
     }
 
@@ -651,12 +665,15 @@ enum MacSkylines {
             result.builtIn = found
         } else {
             // 2. A member town of a metro, 3. else the metro around it; a key counts only when it
-            // is a built-in photo or a hosted plate.
+            // is a built-in photo or a hosted plate. A town of no metro (`defaultTowns`) stops
+            // here: its default scene, whatever metro centre is near.
             var found: String? = nil
-            if let key = townKey(name: name, coordinates: coordinates, country: country), usable(key) {
-                found = key
+            let town = townKey(name: name, coordinates: coordinates, country: country)
+            if let town, town != defaultTowns, usable(town) {
+                found = town
             }
-            if found == nil, let key = metroKey(coordinates: coordinates, country: country), usable(key) {
+            if found == nil, town != defaultTowns,
+               let key = metroKey(coordinates: coordinates, country: country), usable(key) {
                 found = key
             }
             if let found {

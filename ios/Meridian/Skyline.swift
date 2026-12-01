@@ -224,6 +224,7 @@ struct RemoteSceneRule: Decodable, Sendable {
 }
 
 /// A member town of a metro (plates-remote.json's "towns"): its name, the metro's photo key, and where it is.
+/// Under the key "default" (RemotePlates.defaultTowns): a town of no metro.
 struct RemoteTown: Sendable {
     let name: String
     let key: String
@@ -287,8 +288,14 @@ struct RemotePlatesFile: Decodable, Sendable {
 /// Which photo a city without a built-in one of its own shows (Resources/Data/plates-remote.json;
 /// the same order on every platform): the photo of the metro its town belongs to ("towns"), else of
 /// the metro centre whose reach covers it ("metros"), when that photo is built in or a hosted AI
-/// plate ("plates", downloaded once by CityPhotos); else a default scene ("scenes").
+/// plate ("plates", downloaded once by CityPhotos); else a default scene ("scenes"). A town listed
+/// under "default" (in no 1M+ metro, but inside a metro centre's reach: Boulder beside Denver) shows
+/// its default scene; the metro centres aren't tried for it.
 enum RemotePlates {
+    /// The reserved "towns" key of database towns that belong to no metro: a card matching one
+    /// shows its default scene. Never a photo's key.
+    static let defaultTowns = "default"
+
     /// The bundled index, or nil when it is missing or unreadable.
     static let file: RemotePlatesFile? = {
         guard let url = Bundle.main.url(forResource: "plates-remote", withExtension: "json"),
@@ -368,8 +375,11 @@ enum RemotePlates {
         return (lat, lon)
     }
 
-    /// Step 2: the metro of the card's town. With coordinates, the nearest member town of the same
-    /// name within 25 km; without, the one town of that name whose metro is in the card's country.
+    /// Step 2: the metro of the card's town. With coordinates, the nearest town of the same name
+    /// within 25 km; without, the one key the towns of that name in the card's country have between
+    /// them (nil when they have several). A metro's town is in its metro centre's country; a
+    /// `defaultTowns` one in every country with a metro centre whose reach covers it. The key may
+    /// be `defaultTowns`: the card shows its default scene.
     static func townKey(for place: Place) -> String? {
         let candidates = towns[townName(place.name)] ?? []
         guard !candidates.isEmpty else { return nil }
@@ -382,7 +392,12 @@ enum RemotePlates {
             return best?.key
         }
         guard let cc = country(place) else { return nil }
-        let keys = Set(candidates.filter { metroCountry[$0.key] == cc }.map(\.key))
+        let keys = Set(candidates.filter { town in
+            guard town.key == defaultTowns else { return metroCountry[town.key] == cc }
+            return (file?.metros ?? []).contains {
+                $0.cc.uppercased() == cc && km(town.lat, town.lon, $0.lat, $0.lon) <= $0.r
+            }
+        }.map(\.key))
         return keys.count == 1 ? keys.first : nil
     }
 
@@ -610,11 +625,13 @@ enum SkylineArt {
     }
 
     /// 1. the built-in photo by name; 2. its town's metro; 3. the metro centre covering it (each
-    /// only when that photo is built in or hosted); 4. its default scene.
+    /// only when that photo is built in or hosted); 4. its default scene. A town of no metro
+    /// (RemotePlates.defaultTowns) goes from 2 straight to 4.
     private static func resolve(_ place: Place) -> PhotoChoice {
         let scene = sceneKey(for: place)
         if let own = key(for: place) { return PhotoChoice(key: own, hosted: nil, scene: scene) }
         if let town = RemotePlates.townKey(for: place) {
+            if town == RemotePlates.defaultTowns { return PhotoChoice(key: nil, hosted: nil, scene: scene) }
             if isBuiltIn(town) { return PhotoChoice(key: town, hosted: nil, scene: scene) }
             if RemotePlates.isHosted(town) { return PhotoChoice(key: nil, hosted: town, scene: scene) }
         }

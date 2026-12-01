@@ -17,7 +17,9 @@ Which photo a city shows, in this order (all apps do the same):
      level, and a town gets a metro's photo only when it is in that MSA). The reserved key
      "default" lists the towns that are in no such metro but lie within r km of a metro centre of
      their own country (Boulder CO beside Denver: its own metro area, under 1M), which step 3
-     would otherwise hand that metro's photo. The city matches the nearest town with the same name
+     would otherwise hand that metro's photo, and the towns of no such metro that have a town of
+     a metro with the same name within 25 km (Niagara Falls ON beside Niagara Falls NY, which
+     would otherwise take it for Buffalo's). The city matches the nearest town with the same name
      (case, accents and punctuation ignored: norm() below) within 25 km, whatever its key. Without
      coordinates it matches when the towns of that name in the city's country have exactly one key
      between them; a metro's town is in the metro centre's country (its cc), a "default" town in
@@ -131,18 +133,24 @@ def main():
         metros_out.append({'key': k, 'cc': cc, 'lat': round(la, 2), 'lon': round(lo, 2), 'r': int(r)})
 
     # Towns: every member of a metro under its key; under DEFAULT the towns of no metro that a
-    # metro centre of their own country would otherwise catch in step 3 (only those: the other
-    # default towns reach the default scene anyway). Measured on the rounded values the apps read.
+    # metro centre of their own country would otherwise catch in step 3, or that a metro's town of
+    # the same name within 25 km would catch in step 2 (only those: the other default towns reach
+    # the default scene anyway). Measured on the rounded values the apps read.
     assert DEFAULT not in centres and DEFAULT not in builtin, f'"{DEFAULT}" is reserved'
+    members = {}
+    for r in rows:
+        if r[7] != 'default':
+            members.setdefault(norm(r[0]), []).append((round(float(r[4]), 2), round(float(r[5]), 2)))
     towns = {}
     for r in rows:
         k = r[7]
         la, lo = round(float(r[4]), 2), round(float(r[5]), 2)
         if k == 'default':
             covering = {m['cc'] for m in metros_out if km(la, lo, m['lat'], m['lon']) <= m['r']}
-            if r[2] not in covering:
+            namesake = any(km(la, lo, a, o) <= 25 for a, o in members.get(norm(r[0]), []))
+            if r[2] not in covering and not namesake:
                 continue
-            if covering != {r[2]}:
+            if covering - {r[2]}:
                 print(f'warning: {r[0]} ({r[2]}) is also inside a metro radius of {sorted(covering - {r[2]})}: '
                       'without coordinates it counts as a default town there too')
             k = DEFAULT
@@ -190,7 +198,7 @@ def main():
         f.write('\n')
     n_towns = sum(len(v) // 3 for k, v in towns.items() if k != DEFAULT)
     print(f'{INDEX}: {len(plates)} hosted plates of {len(generated)} metros, {len(metros_out)} metro centres, '
-          f'{n_towns} towns, {len(towns.get(DEFAULT, [])) // 3} default towns inside a metro radius, '
+          f'{n_towns} towns, {len(towns.get(DEFAULT, [])) // 3} default towns inside a metro radius or beside a namesake, '
           f'{os.path.getsize(INDEX) // 1024} KB')
 
 

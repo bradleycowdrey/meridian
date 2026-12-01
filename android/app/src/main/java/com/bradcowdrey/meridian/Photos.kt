@@ -242,15 +242,17 @@ object SkylineManifest {
      * Which picture a card shows, the same on every platform (scripts/photo-index.py):
      *  1. a built-in photo matched by the city's name ([photo]);
      *  2. plates-remote.json's "towns": a member town of the same name near the card ([lat], [lon]), or, without
-     *     coordinates, the only such town in the card's country. A town listed under "default" (a database town of no
-     *     1M+ metro that lies inside a metro's radius: Boulder beside Denver) ends it there: the default scene, and
-     *     step 3 is not tried;
-     *  3. its "metros": the nearest metro centre in the card's country that covers the card's coordinates;
+     *     coordinates, the only such town in the card's country (never a name "shared" lists for that country: the
+     *     database has more towns of that name there, with other photos or none). Any match ends the search, and step 3
+     *     is not tried: a town listed under "default" (a database town of no 1M+ metro that lies inside a metro's
+     *     radius: Boulder beside Denver), a town of a metro whose photo isn't published yet (Akashi of Kobe, inside
+     *     Osaka's radius) or a shared name shows the default scene;
+     *  3. its "metros", for a card that matched no town: the nearest metro centre in the card's country that covers the
+     *     card's coordinates;
      *  (the card's country: [countryCode], else its zone's, WorkWeek.countryByZone; its coordinates: [lat] and [lon]
      *  together, finite and in range, else none at all: a lone latitude counts for nothing)
      *  4. the key from 2 or 3 counts only when it's built in (that photo) or a hosted plate (downloaded; its default
-     *     scene comes with it, for until it's on the phone); otherwise the next step ("default" is no such key: it
-     *     never falls through);
+     *     scene comes with it, for until it's on the phone); otherwise the default scene;
      *  5. the default scene for the card's zone and latitude.
      * Reads the manifest and the index the first time: call off the main thread.
      */
@@ -264,10 +266,10 @@ object SkylineManifest {
         val lo = if (hasCoordinates) lon else null
         val scene = RemotePlates.scene(zoneId, la)?.let { scenePhoto(context, it) }
         val town = RemotePlates.townKey(city, la, lo, cc)
-        // A town of no metro: its default scene, whatever metro centre is near.
-        if (town == RemotePlates.DEFAULT_TOWNS) return Resolved(scene)
-        val keys = listOfNotNull(town, RemotePlates.metroKey(la, lo, cc))
-        for (key in keys) {
+        // Any town match ends the search: a town of no metro, or of a metro whose photo isn't published yet, shows its
+        // default scene, whatever metro centre is near.
+        val key = town ?: RemotePlates.metroKey(la, lo, cc)
+        if (key != null && key != RemotePlates.DEFAULT_TOWNS) {
             photoForKey(context, key)?.let { return Resolved(it) }
             RemotePlates.plate(key)?.let { return Resolved(scene, it) }
         }
@@ -296,8 +298,9 @@ object SkylineManifest {
  * Which photo more cities show (Resources/Data/plates-remote.json, version 2, written by scripts/photo-index.py, whose
  * docstring is the contract): {"version": 2, "base": URL, "plates": [{key, name, cc, zone, focus, focusX, top,
  * night: {focus, focusX, top}}], "metros": [{key, cc, lat, lon, r}], "towns": {key: [name, lat, lon, name, lat, lon, ...]},
- * "scenes": [{scene, zones | prefix | maxAbsLat}]}. towns["default"] ([DEFAULT_TOWNS]) lists towns of no metro, which show
- * their default scene. Any other key from towns or metros names a built-in photo (skylines.json) or a
+ * "scenes": [{scene, zones | prefix | maxAbsLat}], "shared": {cc: [name, ...]}}. towns["default"] ([DEFAULT_TOWNS]) lists
+ * towns of no metro, which show their default scene; shared[cc] the town names the database has more than once in that
+ * country with different photos, which without coordinates are no town's. Any other key from towns or metros names a built-in photo (skylines.json) or a
  * hosted plate in "plates", downloaded (CityPhotos, under Download City Photos) from base + key + "-day.jpg" and
  * "-night.jpg" and placed by its focus, focusX and top exactly as a built-in AI plate. See SkylineManifest.resolve.
  */
@@ -326,7 +329,8 @@ object RemotePlates {
     private const val TOWN_KM = 25.0
 
     private class Index(val base: String?, val plates: Map<String, Plate>, val metros: List<Metro>,
-        val ccByKey: Map<String, String>, val towns: Map<String, List<Town>>, val scenes: List<SceneRule>)
+        val ccByKey: Map<String, String>, val towns: Map<String, List<Town>>, val scenes: List<SceneRule>,
+        val shared: Map<String, Set<String>>)
 
     @Volatile private var loaded: Index? = null
 
@@ -366,7 +370,7 @@ object RemotePlates {
     }
 
     private fun parse(text: String?): Index {
-        val empty = Index(null, emptyMap(), emptyList(), emptyMap(), emptyMap(), emptyList())
+        val empty = Index(null, emptyMap(), emptyList(), emptyMap(), emptyMap(), emptyList(), emptyMap())
         if (text.isNullOrBlank()) return empty
         return runCatching {
             val o = JSONObject(text.trimStart())
@@ -424,7 +428,15 @@ object RemotePlates {
                     scenes.add(SceneRule(scene, zones, str(s, "prefix").ifBlank { null }, num(s, "maxAbsLat")))
                 }
             }
-            Index(base, plates, metros, metros.associate { it.key to it.cc }, towns, scenes)
+            val shared = HashMap<String, MutableSet<String>>()
+            o.optJSONObject("shared")?.let { s ->
+                for (cc in s.keys()) {
+                    val a = s.optJSONArray(cc) ?: continue
+                    val names = shared.getOrPut(cc.trim().uppercase(Locale.ROOT)) { HashSet() }
+                    for (i in 0 until a.length()) (a.opt(i) as? String)?.let { fold(it) }?.takeIf { it.isNotEmpty() }?.let { names.add(it) }
+                }
+            }
+            Index(base, plates, metros, metros.associate { it.key to it.cc }, towns, scenes, shared)
         }.getOrDefault(empty)
     }
 
@@ -440,14 +452,17 @@ object RemotePlates {
 
     /**
      * Step 2, "towns": with coordinates, the key of the nearest town of the same name ([fold]) within 25 km; without,
-     * the one key the towns of that name in the card's country ([cc]) have between them (none when they have several).
-     * A metro's town is in its metro centre's country; a [DEFAULT_TOWNS] one in every country with a metro centre
-     * whose radius covers it. The key may be [DEFAULT_TOWNS]: the card shows its default scene.
+     * [DEFAULT_TOWNS] for a name "shared" lists for the card's country ([cc]: the database has more towns of that name
+     * there, with other photos or none: Madison), else the one key the towns of that name in the card's country have
+     * between them (none when they have several). A metro's town is in its metro centre's country; a [DEFAULT_TOWNS]
+     * one in every country with a metro centre whose radius covers it. Any key ends the search (the metro centres
+     * aren't tried); [DEFAULT_TOWNS], or a key that is no photo yet: the default scene.
      */
     fun townKey(city: String, lat: Double?, lon: Double?, cc: String?): String? {
         val name = fold(city)
         if (name.isEmpty()) return null
         val idx = index()
+        if ((lat == null || lon == null) && cc != null && idx.shared[cc]?.contains(name) == true) return DEFAULT_TOWNS
         val list = idx.towns[name] ?: return null
         if (lat != null && lon != null) {
             return list.map { it to km(lat, lon, it.lat, it.lon) }.filter { it.second <= TOWN_KM }.minByOrNull { it.second }?.first?.key

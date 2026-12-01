@@ -252,6 +252,13 @@ final class FunctionalTest {
         let metroKey = MacSkylines.key(name: "City 0", timeZoneID: "America/Denver", latitude: 39.8,
                                        longitude: -105.0, countryCode: "US")
         check("photos: a place inside a metro shows its photo", metroKey == "denver", metroKey ?? "nil")
+        let sharedKey = MacSkylines.key(name: "Madison", timeZoneID: "America/Chicago", countryCode: "US")
+        check("photos: a town name the country has more than once, without coordinates, shows a default scene",
+              sharedKey == "sceneriver", sharedKey ?? "nil")
+        let unpublishedKey = MacSkylines.key(name: "Akashi", timeZoneID: "Asia/Tokyo", latitude: 34.66,
+                                             longitude: 135.01, countryCode: "JP")
+        check("photos: a town of a metro without a photo yet never shows the metro next door",
+              unpublishedKey != "osaka", unpublishedKey ?? "nil")
         check("photos: default scenes aren't credited", !MacSkylines.credits.contains { $0.id.hasPrefix("scene") })
         let parisDay = MacSkylines.image(name: "Paris", timeZoneID: "Europe/Paris", night: false, maxPixel: 600)
         check("photos: Paris by day decodes at 600 px", parisDay != nil && (parisDay?.width ?? 0) <= 600,

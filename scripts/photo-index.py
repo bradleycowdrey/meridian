@@ -20,29 +20,42 @@ Which photo a city shows, in this order (all apps do the same):
      would otherwise hand that metro's photo, and the towns of no such metro that have a town of
      a metro with the same name within 25 km (Niagara Falls ON beside Niagara Falls NY, which
      would otherwise take it for Buffalo's). The city matches the nearest town with the same name
-     (case, accents and punctuation ignored: norm() below) within 25 km, whatever its key. Without
-     coordinates it matches when the towns of that name in the city's country have exactly one key
-     between them; a metro's town is in the metro centre's country (its cc), a "default" town in
-     every country that has a metro centre covering it (d <= r).
-     A match with the key "default" ends here: the city shows step 4's default scene, and step 3
-     is not tried. Any other key is a built-in photo (Littleton -> denver) or a hosted plate in
-     "plates". "default" is never a photo key: not built in, not in "plates", not in "metros".
-  3. "metros": a place that is not in the database (or has no exact match) uses the nearest metro
-     centre in the same country whose radius r (km) covers it (needs coordinates). Only a town of
-     the database can opt out through "default": an unlisted hamlet beside Boulder, inside
-     Denver's r, shows Denver.
+     (case, accents and punctuation ignored: norm() below) within 25 km, whatever its key.
+     Without coordinates: a name that "shared" lists for the city's country (shared[cc] holds
+     norm() names) matches no town and ends here at step 4's default scene (Madison, no
+     coordinates: the one listed Madison is New York's, in New Jersey, but the database has four
+     more in the US, Wisconsin's among them, that are in no metro); any other name matches when
+     the towns of that name in the city's country have exactly one key between them; a metro's
+     town is in the metro centre's country (its cc), a "default" town in every country that has a
+     metro centre covering it (d <= r).
+     Any match ends the search, and step 3 is not tried: a key that is a built-in photo
+     (Littleton -> denver) or a hosted plate in "plates" is the city's photo; the key "default",
+     or a metro's key whose photo isn't published yet (neither built in nor in "plates"), shows
+     step 4's default scene (Akashi is Kobe's: until Kobe's plate is hosted it shows a default
+     scene, never Osaka's photo next door). "default" is never a photo key: not built in, not in
+     "plates", not in "metros".
+  3. "metros": a place that matched no town in step 2 (it is not in the database, or has no exact
+     match) uses the nearest metro centre in the same country whose radius r (km) covers it
+     (needs coordinates). Only a town of the database can opt out through "default": an unlisted
+     hamlet beside Boulder, inside Denver's r, shows Denver. A centre whose photo isn't published
+     yet (neither built in nor in "plates") gives no photo: the city goes on to step 4, not to
+     the next centre.
   4. Otherwise a default scene, picked by "scenes": the first rule whose zones list holds the city's
      time zone, or whose zone prefix matches, or (maxAbsLat, only with coordinates) whose |latitude|
      is at most that; the last rule has no condition. A scene is the built-in photo "scene<name>".
+
+"shared": {cc: [name, ...]}: for each country, the norm() names that step 2's no-coordinates rule
+would give a metro's photo (the listed towns of that name in the country have one key between
+them, a metro's) although the city database (Resources/Data/cities.tsv, after metros.py's country
+corrections) has another town of that name in that country with a different photo (another metro's
+or none: most towns of no metro are not listed in "towns"). Only those names: one whose listed
+towns already have several keys matches nothing anyway. An app that doesn't know "shared" (the
+key was added later; nothing else changed) ignores it.
 
 The city's coordinates are its latitude and longitude together (finite, |lat| <= 90, |lon| <= 180);
 a lone latitude counts as none. Its country is its own cc (trimmed, upper case), else its time
 zone's country (WorkWeek's zone table: America/Denver -> US). Distances are haversine, R = 6371 km,
 and "within"/"covers" include the boundary (d <= 25, d <= r).
-
-A key in towns/metros that is neither built in nor in "plates" (its photo isn't published yet) is
-skipped, so the city falls through to the next step. This never applies to "default", which is not
-a photo waiting to be published: a "default" match stops at the default scene.
 
 "plates": hosted AI plates, downloaded once from base + key + "-day.jpg" / "-night.jpg" and placed
 by focus, focusX and top like a built-in plate. With --plates, each <key>-day.jpg/<key>-night.jpg
@@ -156,6 +169,28 @@ def main():
             k = DEFAULT
         towns.setdefault(k, []).extend([r[0], la, lo])
 
+    # Shared names: what the no-coordinates rule of step 2 must refuse. For each country, the
+    # names whose listed towns there (as the apps count them: a metro's town in the centre's
+    # country, a DEFAULT town wherever a centre covers it) have one metro's key between them
+    # while the database has another town of that name in that country with a different photo.
+    listed, truth = {}, {}
+    cc_of = {m['key']: m['cc'] for m in metros_out}
+    for k, a_ in towns.items():
+        for i in range(0, len(a_), 3):
+            n = norm(a_[i])
+            if not n:
+                continue
+            ccs = ({m['cc'] for m in metros_out if km(a_[i + 1], a_[i + 2], m['lat'], m['lon']) <= m['r']}
+                   if k == DEFAULT else {cc_of[k]})
+            for cc in ccs:
+                listed.setdefault((cc, n), set()).add(k)
+    for r in rows:
+        truth.setdefault((r[2], norm(r[0])), set()).add(DEFAULT if r[7] == 'default' else r[7])
+    shared = {}
+    for (cc, n), ks in sorted(listed.items()):
+        if len(ks) == 1 and DEFAULT not in ks and truth.get((cc, n), set()) - ks:
+            shared.setdefault(cc, []).append(n)
+
     # Hosted plates
     try:
         old = json.load(open(INDEX, encoding='utf-8'))
@@ -192,6 +227,7 @@ def main():
         'metros': metros_out,
         'towns': towns,
         'scenes': SCENES,
+        'shared': shared,
     }
     with open(INDEX, 'w', encoding='utf-8') as f:
         json.dump(index, f, ensure_ascii=False, separators=(',', ':'))
@@ -199,6 +235,8 @@ def main():
     n_towns = sum(len(v) // 3 for k, v in towns.items() if k != DEFAULT)
     print(f'{INDEX}: {len(plates)} hosted plates of {len(generated)} metros, {len(metros_out)} metro centres, '
           f'{n_towns} towns, {len(towns.get(DEFAULT, [])) // 3} default towns inside a metro radius or beside a namesake, '
+          f'{sum(map(len, shared.values()))} shared names in {len(shared)} countries '
+          f'({len(json.dumps(shared, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))} bytes), '
           f'{os.path.getsize(INDEX) // 1024} KB')
 
 

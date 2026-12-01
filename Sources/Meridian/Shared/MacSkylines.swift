@@ -23,12 +23,14 @@ struct MacPhotoCredit: Identifiable, Hashable {
 ///   1. its own built-in photo, matched by name (skylines.json), as always;
 ///   2. "towns": a member town of a metro with the same name (case, accents and punctuation
 ///      ignored) within 25 km (the nearest), or, for a card without coordinates, the only such
-///      town whose metro is in the card's country. A town listed under "default" (a database
-///      town of no 1M+ metro inside a metro's radius: Boulder beside Denver) ends it there: the
-///      default scene, and step 3 is not tried;
-///   3. "metros": the nearest metro centre in the card's country whose radius covers it;
-///   (a key from 2 or 3 counts only when it is a built-in photo or a hosted plate in "plates";
-///   otherwise the next step is tried; "default" is no such key and never falls through)
+///      town whose metro is in the card's country (never a name "shared" lists for that country:
+///      the database has more towns of that name there, with other photos or none). Any match
+///      ends the search, and step 3 is not tried: a key that is a built-in photo or a hosted
+///      plate in "plates" is the photo; "default" (a database town of no 1M+ metro inside a
+///      metro's radius: Boulder beside Denver), a metro whose photo isn't published yet (Akashi
+///      of Kobe, inside Osaka's radius) or a shared name shows the default scene;
+///   3. "metros": for a city that matched no town, the nearest metro centre in the card's country
+///      whose radius covers it, when its photo is built in or a hosted plate;
 ///   4. a default scene ("scenes": the first rule matching the zone or latitude), a built-in photo
 ///      "scene<name>" that is never matched by name.
 /// A hosted plate is downloaded once by the app (PlateDownloads) into `platesDirectory`, where the
@@ -282,15 +284,17 @@ enum MacSkylines {
     }
 
     /// The whole file: {"version": 2, "base": "https://…/", "plates": [...], "metros": [...],
-    /// "towns": {key: [name, lat, lon, ...]}, "scenes": [...]}.
+    /// "towns": {key: [name, lat, lon, ...]}, "scenes": [...], "shared": {cc: [name, ...]}}.
     private struct RemoteFile: Decodable {
         var base: URL?
         var plates: [HostedEntry] = []
         var metros: [MetroCentre] = []
         var towns: [String: [TownField]] = [:]
         var scenes: [SceneRule] = []
+        /// By country, the town names the database has more than once there with different photos.
+        var shared: [String: [TownField]] = [:]
 
-        private enum CodingKeys: String, CodingKey { case base, plates, metros, towns, scenes }
+        private enum CodingKeys: String, CodingKey { case base, plates, metros, towns, scenes, shared }
 
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -308,6 +312,7 @@ enum MacSkylines {
             towns = (try? c.decodeIfPresent([String: [TownField]].self, forKey: .towns)) ?? [:]
             scenes = ((try? c.decodeIfPresent([Lenient<SceneRule>].self, forKey: .scenes)) ?? [])
                 .compactMap { $0.value }
+            shared = (try? c.decodeIfPresent([String: [TownField]].self, forKey: .shared)) ?? [:]
         }
     }
 
@@ -330,6 +335,19 @@ enum MacSkylines {
     private static let metroCountry: [String: String] = {
         var out: [String: String] = [:]
         for metro in remote?.metros ?? [] where out[metro.key] == nil { out[metro.key] = metro.cc.uppercased() }
+        return out
+    }()
+
+    /// The names "shared" lists (`townName`), by country (upper case).
+    private static let sharedNames: [String: Set<String>] = {
+        var out: [String: Set<String>] = [:]
+        for (cc, fields) in remote?.shared ?? [:] {
+            let country = cc.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+            for case .text(let name) in fields {
+                let n = townName(name)
+                if !n.isEmpty { out[country, default: []].insert(n) }
+            }
+        }
         return out
     }()
 
@@ -583,13 +601,17 @@ enum MacSkylines {
     private static let defaultTowns = "default"
 
     /// 2. The key of a town with the city's name: within 25 km of the city (the nearest), or,
-    /// without coordinates, the one key the towns of that name in the city's country have between
-    /// them (nil when they have several). A metro's town is in its metro centre's country; a
-    /// `defaultTowns` one in every country with a metro centre whose radius covers it. The key may
-    /// be `defaultTowns`: the city shows its default scene.
+    /// without coordinates, `defaultTowns` for a name "shared" lists for the city's country (the
+    /// database has more towns of that name there, with other photos or none: Madison), else the
+    /// one key the towns of that name in the city's country have between them (nil when they
+    /// have several). A metro's town is in its metro centre's country; a `defaultTowns` one in
+    /// every country with a metro centre whose radius covers it. Any key ends the search (the
+    /// metro centres aren't tried); `defaultTowns`, or a key that is no photo yet: the default scene.
     private static func townKey(name: String, coordinates: (lat: Double, lon: Double)?, country: String?) -> String? {
         let n = townName(name)
-        guard !n.isEmpty, let towns = townIndex[n], !towns.isEmpty else { return nil }
+        guard !n.isEmpty else { return nil }
+        if coordinates == nil, let country, sharedNames[country]?.contains(n) == true { return defaultTowns }
+        guard let towns = townIndex[n], !towns.isEmpty else { return nil }
         if let coordinates {
             var best: (key: String, distance: Double)? = nil
             for town in towns {
@@ -664,15 +686,16 @@ enum MacSkylines {
            files.contains(fileName(key: found, night: false)) {
             result.builtIn = found
         } else {
-            // 2. A member town of a metro, 3. else the metro around it; a key counts only when it
-            // is a built-in photo or a hosted plate. A town of no metro (`defaultTowns`) stops
-            // here: its default scene, whatever metro centre is near.
+            // 2. A member town of a metro, 3. without a town match the metro around it; a key
+            // counts only when it is a built-in photo or a hosted plate. Any town match stops
+            // here: a town of no metro (`defaultTowns`), or of a metro whose photo isn't
+            // published yet, shows its default scene, whatever metro centre is near.
             var found: String? = nil
             let town = townKey(name: name, coordinates: coordinates, country: country)
             if let town, town != defaultTowns, usable(town) {
                 found = town
             }
-            if found == nil, town != defaultTowns,
+            if town == nil,
                let key = metroKey(coordinates: coordinates, country: country), usable(key) {
                 found = key
             }

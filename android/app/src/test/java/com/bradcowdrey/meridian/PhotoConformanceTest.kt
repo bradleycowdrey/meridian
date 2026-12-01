@@ -89,6 +89,29 @@ class PhotoConformanceTest {
         assertEquals("sceneriver", key("Toyota", "Asia/Tokyo", "JP", 35.08, 137.15))
         assertEquals("scenecoast", key("Jundiaí", "America/Sao_Paulo", "BR", -23.19, -46.88))
         assertEquals("sceneriver", key("Jundiaí", "America/Sao_Paulo", "BR", null, null))
+        // 2, a shared name: without coordinates, a name the database has more than once in the country with different
+        // photos is no town's (the one listed Madison is New York's, in New Jersey; Wisconsin's is in no metro).
+        assertEquals("sceneriver", key("Madison", "America/Chicago", "US", null, null))
+        assertEquals("sceneriver", key("Salem", "America/Los_Angeles", "US", null, null))
+        assertEquals("sceneriver", key("Portland", "America/New_York", "US", null, null))
+        assertEquals("sceneriver", key("Des Moines", "America/Chicago", "US", null, null))
+        assertEquals("sceneriver", key("Madison", "America/New_York", "US", null, null))
+        assertEquals("newyork", key("Madison", "America/New_York", "US", 40.76, -74.42))
+        assertEquals("seattle", key("Des Moines", "America/Los_Angeles", "US", 47.4, -122.32))
+        assertEquals("sceneriver", key("Madison", "America/Chicago", "US", 43.07, -89.4))
+        // 2, a town of a metro whose photo isn't published yet: its default scene, never the built-in metro next door
+        // (Akashi is Kobe's, not Osaka's; Crofton is Baltimore's, not Washington's). Once published: its own metro.
+        assertEquals("sceneriver", key("Akashi", "Asia/Tokyo", "JP", 34.66, 135.01))
+        assertEquals("sceneriver", key("Crofton", "America/New_York", "US", 39.0, -76.69))
+        val published = JSONObject(File(dir, "plates-remote.json").readText())
+        for (k in listOf("kobe-jp", "baltimore-us")) published.getJSONArray("plates").put(JSONObject().put("key", k).put("name", k))
+        use(File(dir, "skylines.json").readText(), published.toString())
+        assertEquals("kobe-jp", key("Akashi", "Asia/Tokyo", "JP", 34.66, 135.01))
+        assertEquals("kobe-jp", key("Akashi", "Asia/Tokyo", "JP", null, null))
+        assertEquals("baltimore-us", key("Crofton", "America/New_York", "US", 39.0, -76.69))
+        assertEquals("baltimore-us", key("Crofton", "America/New_York", "US", null, null))
+        assertEquals("sceneriver", key("Madison", "America/Chicago", "US", null, null))
+        use(File(dir, "skylines.json").readText(), File(dir, "plates-remote.json").readText())
         // 3: metros, in the zone's country when the card has none. Only a database town opts out through "default":
         // a place the database doesn't know, beside Boulder and inside Denver's radius, shows Denver.
         assertEquals("denver", key("Meridian Test Hamlet", "America/Denver", null, 39.58, -105.11))

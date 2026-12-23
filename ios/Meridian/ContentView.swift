@@ -553,9 +553,12 @@ struct ContentView: View {
     @ToolbarContentBuilder private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) { shareMenu }
         ToolbarItem(placement: .principal) {
-            Text("Meridian")
-                .font(.system(size: 17, weight: .semibold))
+            // A small raised trademark sign, so the title still fits between the buttons.
+            (Text("Meridian").font(.system(size: 17, weight: .semibold))
+                + Text("\u{2122}").font(.system(size: 10, weight: .semibold)).baselineOffset(5))
                 .foregroundStyle(.white)
+                .lineLimit(1)
+                .accessibilityLabel("Meridian")
                 .accessibilityAddTraits(.isHeader)
         }
         ToolbarItemGroup(placement: .topBarTrailing) {

@@ -502,9 +502,13 @@ fun MainScreen(store: Store, initialQuery: String = "", initialEditing: Boolean 
                     }
                     // The title, small and centred between Share and the controls (never large).
                     // Kept clear of Share (48 dp) and the +/pencil capsule and More (≈131 dp from the bar's padding) at any font size.
-                    Text("Meridian", fontSize = (17f / maxOf(1f, LocalDensity.current.fontScale / 1.15f)).sp, fontWeight = FontWeight.Medium,
+                    // The small raised trademark sign takes the room the letter spacing did; TalkBack reads the name alone.
+                    Text(buildAnnotatedString {
+                        append("Meridian")
+                        withStyle(SpanStyle(fontSize = 0.6.em, baselineShift = BaselineShift(0.45f))) { append("\u2122") }
+                    }, fontSize = (17f / maxOf(1f, LocalDensity.current.fontScale / 1.15f)).sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium,
                         color = Palette.primary, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.align(Alignment.Center).padding(horizontal = 132.dp).semantics { heading() })
+                        modifier = Modifier.align(Alignment.Center).padding(horizontal = 132.dp).clearAndSetSemantics { contentDescription = "Meridian"; heading() })
                     // 2 dp apart, plus More's 6 dp of extra touch target: 8 dp between the capsule and the circle.
                     Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(2.dp)) {

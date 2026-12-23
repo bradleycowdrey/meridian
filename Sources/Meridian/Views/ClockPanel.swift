@@ -214,7 +214,8 @@ private struct ClockPanelContent: View {
         HStack(spacing: ui.m) {
             AppMark(size: ui.pt(22))
             // The Mac's own panel title: 13 pt semibold.
-            Text(Brand.appName)
+            Text(Brand.wordmark)
+                .accessibilityLabel(Brand.appName)
                 .font(ui.font(13, .semibold))
                 .foregroundStyle(Palette.textPrimary)
                 .lineLimit(1)

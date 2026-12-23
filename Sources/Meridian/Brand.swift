@@ -3,6 +3,8 @@ import Foundation
 /// Single source of truth for branding. Change these to rebrand the app.
 enum Brand {
     static let appName = "Meridian"
+    /// The name as it's drawn beside the logo. Plain `appName` is for the system, sharing and VoiceOver.
+    static let wordmark = "Meridian\u{2122}"
     static let tagline = "Every time zone at a glance."
     static let author = "Bradley Cowdrey"
     static let websiteHost = "bradcowdrey.com"

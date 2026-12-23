@@ -36,6 +36,14 @@ struct TermsView: View {
                 .resizable()
                 .frame(width: 88, height: 88)
                 .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                // The trademark sign, just outside the logo's top right, so the logo stays centred.
+                .overlay(alignment: .topTrailing) {
+                    Text("\u{2122}")
+                        .font(.system(size: 17, weight: .medium))
+                        .foregroundStyle(.white)
+                        .fixedSize()
+                        .alignmentGuide(.trailing) { $0[.leading] - 4 }
+                }
                 .accessibilityHidden(true)
             Text(Terms.changed ? "The Terms of Use and Privacy have changed" : "Terms of Use and Privacy")
                 .font(.title.weight(.semibold))

@@ -49,6 +49,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -560,7 +561,12 @@ fun TermsScreen(changed: Boolean = false, onAgree: () -> Unit) {
         Column(Modifier.widthIn(max = 520.dp).fillMaxSize().systemBarsPadding().padding(horizontal = 24.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.weight(1f))
-            Image(painterResource(R.drawable.mark), contentDescription = null, modifier = Modifier.size(88.dp).clip(RoundedCornerShape(20.dp)))
+            // The trademark sign sits just outside the logo's top right, so the logo stays centred.
+            Box {
+                Image(painterResource(R.drawable.mark), contentDescription = null, modifier = Modifier.size(88.dp).clip(RoundedCornerShape(20.dp)))
+                Text("\u2122", fontSize = 17.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, color = Palette.primary,
+                    modifier = Modifier.align(Alignment.TopStart).offset(x = 92.dp).clearAndSetSemantics { })
+            }
             Spacer(Modifier.height(20.dp))
             Text(if (changed) "The Terms of Use and Privacy have changed" else "Terms of Use and Privacy",
                 fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.4).sp, fontWeight = FontWeight.SemiBold,

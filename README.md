@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icon.png" width="128" alt="Meridian icon"></p>
 
-<h1 align="center">Meridian</h1>
+<h1 align="center">Meridian™</h1>
 <p align="center"><b>Every time zone at a glance.</b><br>
 A free, open-source world clock for Mac, iPhone and Android, with widgets.<br>
 Made by <a href="https://bradcowdrey.com">Bradley Cowdrey · bradcowdrey.com</a></p>

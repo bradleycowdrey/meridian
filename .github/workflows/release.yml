@@ -88,7 +88,10 @@ jobs:
             awk -v v="$V" '/^## /{p = (index($0, "## " v " ") == 1)} p' CHANGELOG.md | sed '1d' > notes.md
             printf '\n**Install:** download the DMG, open it and drag Meridian into Applications. Already installed? Meridian updates itself.\n\n**iPhone:** on the App Store, https://apps.apple.com/app/id6826713540 (Meridian-iOS.ipa here is for sideloading a build ahead of it: https://github.com/bradleycowdrey/meridian/blob/main/docs/sideload.md)\n\nMade by Bradley Cowdrey · bradcowdrey.com\n' >> notes.md
             IPA=(); [ -f dist/Meridian-iOS.ipa ] && IPA=(dist/Meridian-iOS.ipa)
-            gh release create "$TAG" dist/*.dmg dist/*.sha256 "${IPA[@]}" \
+            # The last release's Android APK, so releases/latest/download/Meridian.apk keeps working until the Android
+            # build of this version replaces it (android.yml, github-release).
+            APK=(); gh release download --repo "$GITHUB_REPOSITORY" --pattern Meridian.apk --dir dist && APK=(dist/Meridian.apk)
+            gh release create "$TAG" dist/*.dmg dist/*.sha256 "${IPA[@]}" "${APK[@]}" \
               --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" $KIND \
               --title "Meridian $V" \
               --notes-file notes.md

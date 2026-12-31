@@ -2,7 +2,8 @@ name: Android app
 
 # Builds the Android app (android/), runs it on an emulator, takes a screenshot of every screen
 # and publishes them, with the debug APK, to the ci-android branch.
-# The APK link on bradcowdrey.com/meridian points at ci-android/Meridian-debug.apk (the debug build).
+# The APK links on bradcowdrey.com/meridian and in the README point at the signed APK on GitHub Releases,
+# releases/latest/download/Meridian.apk, which the github-release job adds to each new release.
 #
 # The release job builds the release App Bundle and APK, signed with the upload key when the ANDROID_KEYSTORE_*
 # secrets are set, and keeps them as the run's artifact (meridian-release-<version>-<code>). Builds for testers go to
@@ -21,7 +22,7 @@ permissions:
 
 jobs:
   android:
-    # Not for release tags: ci-android (the website's APK) always follows main.
+    # Not for release tags: ci-android always follows main.
     if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -78,7 +79,7 @@ jobs:
           print("card sky spread:", [round(x, 1) for x in spreads])
           sys.exit(0 if max(spreads) >= 6 else "city cards look blank (no photo or drawn skyline)")
           EOF
-      # Only after a good build, so a failed build never replaces the website's Meridian-debug.apk. After a failed
+      # Only after a good build, so a failed build never replaces the last good Meridian-debug.apk. After a failed
       # emulator run the logs and screenshots are published, but the APK stays the last good build's.
       - name: Publish to ci-android branch
         if: always() && steps.build.outcome == 'success'
@@ -189,3 +190,42 @@ jobs:
         run: |
           pip install --quiet pyjwt cryptography
           python3 .github/scripts/play_publish.py
+
+  # The signed APK on this version's GitHub release, as Meridian-<version>.apk and Meridian.apk (the stable name the
+  # download links use). Only for release tags.
+  github-release:
+    needs: release
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Get the signed APK
+        id: apk
+        continue-on-error: true  # no artifact without the signing secrets
+        uses: actions/download-artifact@v4
+        with:
+          pattern: meridian-release-*
+          merge-multiple: true
+          path: apk
+      - name: Add it to the release
+        if: steps.apk.outcome == 'success'
+        run: |
+          V="${TAG#v}"
+          cd apk
+          if [ ! -f "Meridian-$V.apk" ]; then echo "::notice::No signed APK: nothing to add to $TAG"; exit 0; fi
+          cp "Meridian-$V.apk" Meridian.apk
+          sha256sum "Meridian-$V.apk" > "Meridian-$V.apk.sha256"
+          # A tag pushed by hand starts this and release.yml together: wait for the release.
+          for _ in $(seq 80); do gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 && break; sleep 30; done
+          # Never replace a published version's APK (as release.yml does for the DMG); Meridian.apk may be the last
+          # version's, carried over by release.yml, until now.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qx "Meridian-$V.apk"; then
+            echo "Release $TAG already has its APK"; exit 0
+          fi
+          gh release upload "$TAG" Meridian.apk --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" "Meridian-$V.apk" "Meridian-$V.apk.sha256" --repo "$GITHUB_REPOSITORY"

@@ -1,0 +1,36 @@
+name: Attach the signed 2.1.5 APK (one time)
+# Copies the signed APK already built on main (run 45766793052) to the v2.1.5 release. Removed right after it runs.
+on:
+  push:
+    branches: [claude2/project-thread-v6kdsr]
+    paths: [".github/workflows/attach-apk-2.1.5.yml"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: meridian-release-2.1.5-310
+          run-id: 45766793052
+          github-token: ${{ github.token }}
+          path: apk
+      - name: Check and attach
+        run: |
+          set -euo pipefail
+          cd apk; ls -l
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose --print-certs Meridian-2.1.5.apk | tee certs.txt
+          if grep -q "CN=Android Debug" certs.txt; then echo "::error::debug key"; exit 1; fi
+          "$BT/aapt2" dump badging Meridian-2.1.5.apk > badging.txt
+          grep -E "^package|sdkVersion|debuggable" badging.txt
+          if grep -q debuggable badging.txt; then echo "::error::debuggable"; exit 1; fi
+          grep -q "name='com.bradcowdrey.meridian' versionCode='310' versionName='2.1.5'" badging.txt
+          cp Meridian-2.1.5.apk Meridian.apk
+          sha256sum Meridian-2.1.5.apk | tee Meridian-2.1.5.apk.sha256
+          gh release upload v2.1.5 Meridian-2.1.5.apk Meridian-2.1.5.apk.sha256 Meridian.apk --repo "$GITHUB_REPOSITORY"

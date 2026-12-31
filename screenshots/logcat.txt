@@ -1,0 +1,66 @@
+12-31 18:53:12.773   621  1144 V ActivityManager: Got obituary of 6354:com.bradcowdrey.meridian
+12-31 18:53:12.773   621  1144 I ImeTracker: com.bradcowdrey.meridian:61a124c9: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-31 18:53:12.773   621  1144 I ImeTracker: com.bradcowdrey.meridian:61a124c9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 18:53:12.896   621  1836 I ActivityTaskManager: Ignoring manifest-declared fixed orientation SCREEN_ORIENTATION_PORTRAIT of ActivityRecord{68161302 u0 com.bradcowdrey.meridian/.MainActivity t16} since target sdk 36
+12-31 18:53:12.911   621  1836 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.bradcowdrey.meridian/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-31 18:53:12.931   621   690 I ActivityManager: Start proc 6561:com.bradcowdrey.meridian/u0a216 for next-top-activity {com.bradcowdrey.meridian/com.bradcowdrey.meridian.MainActivity}
+12-31 18:53:12.979   621  1821 I AppsFilter: interaction: PackageSetting{103bcd5 com.bradcowdrey.meridian/10216} -> PackageSetting{c1258dd com.google.android.apps.photos/10158} BLOCKED
+12-31 18:53:13.045  6561  6561 I owdrey.meridian: Late-enabling -Xcheck:jni
+12-31 18:53:13.099  6561  6561 I owdrey.meridian: Using CollectorTypeCMC GC.
+12-31 18:53:13.100  6561  6561 W owdrey.meridian: Unexpected CPU variant for x86: x86_64.
+12-31 18:53:13.100  6561  6561 W owdrey.meridian: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-31 18:53:13.103  1487  1487 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.bradcowdrey.meridian, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-31 18:53:13.412   621   683 I AppsFilter: interaction: PackageSetting{3946a74 com.android.microdroid.empty_payload/10211} -> PackageSetting{569505f com.bradcowdrey.meridian/10216} BLOCKED
+12-31 18:53:13.417   621   973 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package com.bradcowdrey.meridian isStopped false
+12-31 18:53:13.833  6561  6561 D nativeloader: Configuring clns-9 for other apk /data/app/~~Lg7N7DWT3XyATrbj-vvbYA==/com.bradcowdrey.meridian-J4bJ5SWUaMct3ETSD7_mTQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Lg7N7DWT3XyATrbj-vvbYA==/com.bradcowdrey.meridian-J4bJ5SWUaMct3ETSD7_mTQ==/lib/x86_64:/data/app/~~Lg7N7DWT3XyATrbj-vvbYA==/com.bradcowdrey.meridian-J4bJ5SWUaMct3ETSD7_mTQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.bradcowdrey.meridian
+12-31 18:53:13.844  6561  6561 I owdrey.meridian: AssetManager2(0x71994ccaa1d8) locale list changing from [] to [en-US]
+12-31 18:53:13.859  6561  6561 V GraphicsEnvironment: com.bradcowdrey.meridian is not listed in per-application setting
+12-31 18:53:13.859  6561  6561 V GraphicsEnvironment: com.bradcowdrey.meridian is not listed in ANGLE allowlist or settings, returning default
+12-31 18:53:13.939  6561  6561 I owdrey.meridian: AssetManager2(0x71994ccb4458) locale list changing from [] to [en-US]
+12-31 18:53:14.255   621  1134 D CoreBackPreview: Window{644b9d2 u0 com.bradcowdrey.meridian/com.bradcowdrey.meridian.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8b8a1a0, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 18:53:14.282   621   680 V WindowManager:         {WCT{RemoteToken{a87b2d0 Task{735097 #16 type=standard A=10216:com.bradcowdrey.meridian}}} m=OPEN f=MOVE_TO_TOP p=WCT{RemoteToken{122b2c9 DefaultTaskDisplayArea@168721600}} leash=Surface(name=Task=16)/@0x4be1a15 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) epz=Point(2560, 1600) d=0 taskParent=-1},
+12-31 18:53:14.369  6561  6612 W owdrey.meridian: Verification of void kotlin.collections.ArraysKt___ArraysKt.sortDescending(short[], int, int) took 114.111ms (105.16 bytecodes/s) (0B arena alloc)
+12-31 18:53:14.805   621   714 I AppsFilter: interaction: PackageSetting{569505f com.bradcowdrey.meridian/10216} -> PackageSetting{671016d com.google.android.apps.photos/10158} BLOCKED
+12-31 18:53:15.615  1289  1314 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.bradcowdrey.meridian/com.bradcowdrey.meridian.MainActivity}
+12-31 18:53:15.862  1289  1314 D AlphabeticIndexCompat: computeSectionName: cs: Meridian sectionName: M
+12-31 18:53:16.492  1289  1314 D AlphabeticIndexCompat: computeSectionName: cs: Meridian sectionName: M
+12-31 18:53:16.928  1289  1314 D AlphabeticIndexCompat: computeSectionName: cs: Meridian sectionName: M
+12-31 18:53:17.640   621   680 I ActivityTaskManager: Displayed com.bradcowdrey.meridian/.MainActivity for user 0: +4s747ms
+12-31 18:53:17.799  1289  1314 D AlphabeticIndexCompat: computeSectionName: cs: Meridian sectionName: M
+12-31 18:53:18.559   621   786 I ImeTracker: com.bradcowdrey.meridian:8bc80232: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-31 18:53:18.689  1487  1487 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.bradcowdrey.meridian, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-31 18:53:18.709   621  1836 W PackageConfigPersister: App-specific configuration not found for packageName: com.bradcowdrey.meridian and userId: 0
+12-31 18:53:18.788  6561  6561 I ImeTracker: com.bradcowdrey.meridian:8bc80232: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 18:53:19.264  6561  6706 W owdrey.meridian: Long monitor contention with owner DefaultDispatcher-worker-1 (6703) at java.util.List com.bradcowdrey.meridian.SkylineManifest.getEntries()(Photos.kt:98) waiters=0 in java.util.List com.bradcowdrey.meridian.SkylineManifest.getEntries() for 905ms
+12-31 18:53:19.265  6561  6704 W owdrey.meridian: Long monitor contention with owner DefaultDispatcher-worker-1 (6703) at java.util.List com.bradcowdrey.meridian.SkylineManifest.getEntries()(Photos.kt:98) waiters=1 in java.util.List com.bradcowdrey.meridian.SkylineManifest.getEntries() for 907ms
+12-31 18:53:19.266  6561  6707 W owdrey.meridian: Long monitor contention with owner DefaultDispatcher-worker-1 (6703) at java.util.List com.bradcowdrey.meridian.SkylineManifest.getEntries()(Photos.kt:98) waiters=2 in java.util.List com.bradcowdrey.meridian.SkylineManifest.getEntries() for 885ms
+12-31 18:53:19.267  6561  6705 W owdrey.meridian: Long monitor contention with owner DefaultDispatcher-worker-1 (6703) at java.util.List com.bradcowdrey.meridian.SkylineManifest.getEntries()(Photos.kt:98) waiters=3 in java.util.List com.bradcowdrey.meridian.SkylineManifest.getEntries() for 884ms
+12-31 18:53:19.954  6561  6731 D ProfileInstaller: Installing profile for com.bradcowdrey.meridian
+12-31 18:53:20.593  6561  6561 I Meridian: photos ready
+12-31 18:53:20.934  6561  6581 I owdrey.meridian: NativeAlloc concurrent mark compact GC freed 16MB AllocSpace bytes, 11(500KB) LOS objects, 49% free, 15MB/31MB, paused 4.506ms,1.144ms total 190.024ms
+12-31 18:53:21.590  6561  6581 I owdrey.meridian: NativeAlloc concurrent mark compact GC freed 9624KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 15MB/31MB, paused 531us,1.393ms total 134.883ms
+12-31 18:53:21.688  6561  6580 I owdrey.meridian: Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+12-31 18:53:22.088  6561  6580 I owdrey.meridian: Compiler allocated 4416KB to compile void com.bradcowdrey.meridian.MainActivityKt.HourTiles-F4y8cZ0(com.bradcowdrey.meridian.Store, com.bradcowdrey.meridian.Place, androidx.compose.ui.Modifier, kotlin.jvm.functions.Function0, float, boolean, float, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+12-31 18:53:22.257  6561  6580 I owdrey.meridian: Compiler allocated 6270KB to compile void com.bradcowdrey.meridian.MainActivityKt$CityRow$6.invoke(androidx.compose.foundation.layout.BoxWithConstraintsScope, androidx.compose.runtime.Composer, int)
+12-31 18:53:23.594  6561  6561 I owdrey.meridian: AssetManager2(0x71994ccaf318) locale list changing from [] to [en-US]
+12-31 18:53:23.700  1487  1487 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.bradcowdrey.meridian, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-31 18:53:23.705   621  1836 W PackageConfigPersister: App-specific configuration not found for packageName: com.bradcowdrey.meridian and userId: 0
+12-31 18:53:23.919  1289  1289 D AlphabeticIndexCompat: computeSectionName: cs: Meridian sectionName: M
+12-31 18:53:24.006  1487  1487 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.bradcowdrey.meridian, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-31 18:53:24.026   621  1390 W PackageConfigPersister: App-specific configuration not found for packageName: com.bradcowdrey.meridian and userId: 0
+12-31 18:53:24.160  6561  6736 I owdrey.meridian: Waiting for a blocking GC Explicit
+12-31 18:53:24.547   621  1135 I WindowManager: finishDrawing of relaunch: Window{644b9d2 u0 com.bradcowdrey.meridian/com.bradcowdrey.meridian.MainActivity} 802ms
+12-31 18:53:24.979   621  1860 D CoreBackPreview: Window{644b9d2 u0 com.bradcowdrey.meridian/com.bradcowdrey.meridian.MainActivity}: Setting back callback null
+12-31 18:53:25.001  6561  6561 I owdrey.meridian: AssetManager2(0x71994ccc4498) locale list changing from [] to [en-US]
+12-31 18:53:25.068   621  1782 D CoreBackPreview: Window{f2a4cbc u0 com.bradcowdrey.meridian/com.bradcowdrey.meridian.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@556a79a, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 18:53:25.155  6561  6581 W owdrey.meridian: Suspending all threads took: 11.285ms
+12-31 18:53:25.403  1289  1314 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.bradcowdrey.meridian/com.bradcowdrey.meridian.MainActivity}
+12-31 18:53:25.531  6561  6581 I owdrey.meridian: NativeAlloc concurrent mark compact GC freed 25MB AllocSpace bytes, 0(0B) LOS objects, 50% free, 19MB/38MB, paused 17.878ms,7.677ms total 1.709s
+12-31 18:53:25.531  6561  6736 I owdrey.meridian: WaitForGcToComplete blocked Explicit on NativeAlloc for 1.371s
+12-31 18:53:25.552   621   683 I BLASTSyncEngine: Unfinished container: Task{735097 #16 type=standard A=10216:com.bradcowdrey.meridian}
+12-31 18:53:25.552   621   683 I BLASTSyncEngine:   Window{f2a4cbc u0 com.bradcowdrey.meridian/com.bradcowdrey.meridian.MainActivity} DRAW_PENDING
+12-31 18:53:25.555   621   680 V WindowManager:         {WCT{RemoteToken{a87b2d0 Task{735097 #16 type=standard A=10216:com.bradcowdrey.meridian}}} m=CHANGE f=NONE p=WCT{RemoteToken{122b2c9 DefaultTaskDisplayArea@168721600}} leash=Surface(name=Task=16)/@0x4be1a15 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-31 18:53:25.594  1289  1314 D AlphabeticIndexCompat: computeSectionName: cs: Meridian sectionName: M
+12-31 18:53:26.012  6561  6736 W owdrey.meridian: Suspending all threads took: 18.404ms
+12-31 18:53:26.120  6561  6736 I owdrey.meridian: Explicit concurrent mark compact GC freed 2584KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 18MB/36MB, paused 18.883ms,2.722ms total 588.773ms
+12-31 18:53:26.121  6561  6581 I owdrey.meridian: WaitForGcToComplete blocked HeapTrim on Explicit for 140.355ms

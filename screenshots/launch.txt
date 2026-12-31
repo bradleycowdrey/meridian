@@ -1,0 +1,20 @@
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:49:55 shot main
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:50:10 shot travel
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:50:41 shot add
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:51:07 shot edit
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:51:34 shot settings
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:51:58 shot date
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:52:23 shot find
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:52:48 shot widgets
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:53:12 shot terms
+Starting: Intent { cmp=com.bradcowdrey.meridian/.MainActivity (has extras) }
+18:53:24 shot wide

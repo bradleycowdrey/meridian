@@ -1,0 +1,27 @@
+== entitlements
+Executable=/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex/Contents/MacOS/MeridianWidget
+[Dict]
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.temporary-exception.files.home-relative-path.read-only
+	[Value]
+		[Array]
+			[String] /Library/Application Support/Meridian/
+== verify
+--prepared:/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex
+--validated:/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex
+/Applications/Meridian.app: valid on disk
+/Applications/Meridian.app: satisfies its Designated Requirement
+== pluginkit
+	        Platform = macOS
+
+     me.bradcowdrey.comridian.widget(0.0.0-selftest)
+	            Path = /Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex
+	            UUID = CD07DE6A-223F-4BB3-8B4F-EC3CB0D32DC5
+	       Timestamp = 2026-12-31 18:50:32 +0000
+	             SDK = com.apple.widgetkit-extension
+	   Parent Bundle = /Applications/Meridian.app
+	    Display Name = Meridian
+	      Short Name = Meridian
+	     Parent Name = Meridian

@@ -1,0 +1,379 @@
+== codesign
+Executable=/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex/Contents/MacOS/MeridianWidget
+Identifier=me.bradcowdrey.comridian.widget
+Format=bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20500 size=10059 flags=0x10000(runtime) hashes=303+7 location=embedded
+Hash type=sha256 size=32
+CandidateCDHash sha256=18b3b2ac60a2b54d72d0fe90dfa09c9a20514d96
+CandidateCDHashFull sha256=18b3b2ac60a2b54d72d0fe90dfa09c9a20514d96dc23b075d42b42724efcefb4
+Hash choices=sha256
+CMSDigest=18b3b2ac60a2b54d72d0fe90dfa09c9a20514d96dc23b075d42b42724efcefb4
+CMSDigestType=2
+CDHash=18b3b2ac60a2b54d72d0fe90dfa09c9a20514d96
+Signature size=8981
+Authority=Developer ID Application: Bradley Cowdrey (2XV97FZ86G)
+Authority=Developer ID Certification Authority
+Authority=Apple Root CA
+Timestamp=Dec 31, 2026 at 6:46:57 PM
+Info.plist entries=22
+TeamIdentifier=2XV97FZ86G
+Runtime Version=15.5.0
+Sealed Resources version=2 rules=13 files=226
+Internal requirements count=1 size=192
+== entitlements
+Executable=/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex/Contents/MacOS/MeridianWidget
+[Dict]
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.temporary-exception.files.home-relative-path.read-only
+	[Value]
+		[Array]
+			[String] /Library/Application Support/Meridian/
+== spctl
+/Applications/Meridian.app: rejected
+source=Unnotarized Developer ID
+origin=Developer ID Application: Bradley Cowdrey (2XV97FZ86G)
+== pluginkit
++    me.bradcowdrey.comridian.widget(0.0.0-selftest)
+	            Path = /Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex
+	            UUID = 6998E43D-24D3-4383-8C68-CB1730634BDB
+	       Timestamp = 2026-12-31 18:50:42 +0000
+	             SDK = com.apple.widgetkit-extension
+	   Parent Bundle = /Applications/Meridian.app
+	    Display Name = Meridian
+	      Short Name = Meridian
+	     Parent Name = Meridian
+	        Platform = macOS
+
+ (1 plug-in)
+== Info.plist
+{
+  "BuildMachineOSBuild" => "24H241"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Meridian"
+  "CFBundleExecutable" => "MeridianWidget"
+  "CFBundleIdentifier" => "me.bradcowdrey.comridian.widget"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "MeridianWidget"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "0.0.0-selftest"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "313"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "24F74"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "15.5"
+  "DTSDKBuild" => "24F74"
+  "DTSDKName" => "macosx15.5"
+  "DTXcode" => "1640"
+  "DTXcodeBuild" => "16F6"
+  "LSMinimumSystemVersion" => "14.0"
+  "NSExtension" => {
+    "NSExtensionPointIdentifier" => "com.apple.widgetkit-extension"
+  }
+  "NSHumanReadableCopyright" => "© 2026 Bradley Cowdrey · bradcowdrey.com"
+}
+== binary
+/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex/Contents/MacOS/MeridianWidget: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64]
+/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex/Contents/MacOS/MeridianWidget (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex/Contents/MacOS/MeridianWidget (for architecture arm64):	Mach-O 64-bit executable arm64
+/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex/Contents/MacOS/MeridianWidget (architecture x86_64):
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 3502.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+	/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents (compatibility version 0.0.0, current version 227.19.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 3502.1.255)
+	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1889.5.3)
+	/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI (compatibility version 1.0.0, current version 6.5.4)
+	/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit (compatibility version 1.0.0, current version 537.6.13)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 1.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)
+	/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 2.0.0, weak)
+	/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 44.0.1, weak)
+	/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 310.100.8, weak)
+	/usr/lib/swift/libswiftDataDetection.dylib (compatibility version 1.0.0, current version 801.2.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 54.0.0, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)
+	/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 368.12.0, weak)
+== run directly (expect it to complain it wasn't started by the system)
+An XPC Service cannot be run directly.
+/Users/runner/work/_temp/a62de3d3-e291-4d1d-8f4f-c7b441a58e13.sh: line 28: 11010 Abort trap: 6           "$APPEX/Contents/MacOS/MeridianWidget"
+== log mentioning the widget
+		"NUNIT_BASE_PATH" => <string: 0xc2ab35cb0> { length = 24, contents = "/Library/Developer/nunit" }
+		"RUNNER_TOOL_CACHE" => <string: 0xc2ab37ba0> { length = 29, contents = "/Users/runner/hostedtoolcache" }
+		"PWD" => <string: 0xc2ab37c30> { length = 36, contents = "/Users/runner/work/meridian/meridian" }
+		"AGENT_TOOLSDIRECTORY" => <string: 0xc2ab37cf0> { length = 29, contents = "/Users/runner/hostedtoolcache" }
+		"GITHUB_RUN_NUMBER" => <string: 0xc2ab37390> { length = 3, contents = "286" }
+	}
+	"_AdditionalProperties" => <dictionary: 0xc2ab7b9c0> { count = 1, transaction: 0, voucher = 0x0, contents =
+		"RunningBoard" => <dictionary: 0xc2ab7aa00> { count = 4, transaction: 0, voucher = 0x0, contents =
+			"TMPDIR" => <string: 0xc2ab36d00> { length = 49, contents = "/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/" }
+			"HOME" => <string: 0xc2ab37750> { length = 13, contents = "/Users/runner" }
+			"RunningBoardLaunchedIdentity" => <dictionary: 0xc2ab7bc60> { count = 5, transaction: 0, voucher = 0x0, contents =
+				"AJL" => <string: 0xc2ab36730> { length = 52, contents = "application.me.bradcowdrey.comridian.3585751.3585756" }
+				"TYPE" => <int64: 0x8b38e3ff73790bff>: 1
+				"AUID" => <uint64: 0x8bb8e3ff7379045f>: 501
+				"EAI" => <string: 0xc2ab36f70> { length = 24, contents = "me.bradcowdrey.comridian" }
+				"PLAT" => <uint64: 0x8bb8e3ff73790bff>: 1
+			}
+			"RunningBoardLaunched" => <bool: 0x2061f28b0>: true
+		}
+	}
+	"ExitTimeOut" => <int64: 0x8b38e3ff73790bff>: 1
+	"Label" => <string: 0xc2ab37240> { length = 52, contents = "application.me.bradcowdrey.comridian.3585751.3585756" }
+	"WaitForDebugger" => <bool: 0x2061f28b0>: true
+	"MaterializeDatalessFiles" => <bool: 0x2061f28b0>: true
+	"WorkingDirectory" => <string: 0xc2ab5e610> { length = 1, contents = "/" }
+	"_LaunchType" => <int64: 0x8b38e3ff73790bef>: 3
+	"AbandonProcessGroup" => <bool: 0x2061f28b0>: true
+	"ProgramArguments" => <array: 0xc2ab37a50> { count = 1, capacity = 8, contents =
+		0: <string: 0xc2ab37600> { length = 50, contents = "/Applications/Meridian.app/Contents/MacOS/Meridian" }
+	}
+	"Program" => <string: 0xc2ab367f0> { length = 50, contents = "/Applications/Meridian.app/Contents/MacOS/Meridian" }
+}
+2026-12-31 18:50:38.461 Df kernel[0:8395] (AppleMobileFileIntegrity) AMFI: [non-fatal] unable to accelerate context: me.bradcowdrey.comridian | 245
+2026-12-31 18:50:38.462 Df runningboardd[150:7b3f] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] is not RunningBoard jetsam managed.
+2026-12-31 18:50:38.462 Df runningboardd[150:7b3f] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] This process will not be managed.
+2026-12-31 18:50:38.462 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] Now tracking process: [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]
+2026-12-31 18:50:38.462 Df runningboardd[150:7b40] [com.apple.runningboard:monitor] Calculated state for app<application.me.bradcowdrey.comridian.3585751.3585756(501)>: running-active (role: UserInteractive) (endowments: <private>)
+2026-12-31 18:50:38.463 Df runningboardd[150:7b3f] [com.apple.runningboard:assertion] Using default underlying assertion for app: [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]
+2026-12-31 18:50:38.463 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] from originator [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] with description <RBSAssertionDescriptor| "RB Underlying Assertion" ID:150-150-685 target:10487 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.underlying" name:"defaultUnderlyingAppAssertion" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+	]>
+2026-12-31 18:50:38.463 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] Assertion 150-150-685 (target:[app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]) will be created as active
+2026-12-31 18:50:38.463 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 18:50:38.463 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 18:50:38.463 Df runningboardd[150:8394] [com.apple.runningboard:ttl] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Set darwin role to: UserInteractive
+2026-12-31 18:50:38.463 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring GPU update because this process is not GPU managed
+2026-12-31 18:50:38.463 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 18:50:38.463 Df runningboardd[150:839a] [com.apple.runningboard:general] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] reported to RB as running
+2026-12-31 18:50:38.464 Df runningboardd[150:8393] [com.apple.runningboard:monitor] Calculated state for app<application.me.bradcowdrey.comridian.3585751.3585756(501)>: running-active (role: UserInteractive) (endowments: <private>)
+2026-12-31 18:50:38.465 Df gamepolicyd[9103:7484] [com.apple.runningboard:process] Hit the server for a process handle 8cfe44a000028f7 that resolved to: [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]
+2026-12-31 18:50:38.465 Df gamepolicyd[9103:7484] [com.apple.runningboard:monitor] Received state update for 10487 (app<application.me.bradcowdrey.comridian.3585751.3585756(501)>, running-active-NotVisible
+2026-12-31 18:50:38.466 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 18:50:38.466 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 18:50:38.466 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring GPU update because this process is not GPU managed
+2026-12-31 18:50:38.466 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 18:50:38.467 Df gamepolicyd[9103:7484] [com.apple.runningboard:monitor] Received state update for 10487 (app<application.me.bradcowdrey.comridian.3585751.3585756(501)>, running-active-NotVisible
+2026-12-31 18:50:38.471 Df runningboardd[150:7b3f] [com.apple.runningboard:assertion] Successfully acquired underlying assertion for [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]
+2026-12-31 18:50:38.472 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] from originator [osservice<com.apple.coreservices.launchservicesd>:122] with description <RBSAssertionDescriptor| "uielement:10487" ID:150-122-686 target:10487 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleUserInteractive" sourceEnvironment:"(null)">
+	]>
+2026-12-31 18:50:38.472 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] Assertion 150-122-686 (target:[app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]) will be created as active
+2026-12-31 18:50:38.473 Df CoreServicesUIAgent[296:80f9] [com.apple.processmanager:front-35286506] LAUNCH: 0x0-0x35035 me.bradcowdrey.comridian starting stopped process.
+2026-12-31 18:50:38.473 Df runningboardd[150:8393] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 18:50:38.473 Df runningboardd[150:8393] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 18:50:38.473 Df runningboardd[150:8393] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring GPU update because this process is not GPU managed
+2026-12-31 18:50:38.473 Df runningboardd[150:8393] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 18:50:38.473 Df runningboardd[150:839b] [com.apple.runningboard:monitor] Calculated state for app<application.me.bradcowdrey.comridian.3585751.3585756(501)>: running-active (role: UserInteractive) (endowments: <private>)
+2026-12-31 18:50:38.478 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] Invalidating assertion 150-296-684 (target:app<application.me.bradcowdrey.comridian.3585751.3585756(501)>) from originator [osservice<com.apple.coreservices.uiagent(501)>:296]
+2026-12-31 18:50:38.527 Df tccd[147:71b0] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=10487.1, attribution={requesting={TCCDProcess: identifier=me.bradcowdrey.comridian, pid=10487, auid=501, euid=501, binary_path=/Applications/Meridian.app/Contents/MacOS/Meridian}, },
+2026-12-31 18:50:38.530 Df tccd[147:71b0] [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=10487.1, subject=me.bradcowdrey.comridian,
+2026-12-31 18:50:38.531 Df tccd[147:71b0] [com.apple.TCC:access] -[TCCDAccessIdentity staticCode]: static code for: identifier me.bradcowdrey.comridian, type: 0: 0x68636c000 at /Applications/Meridian.app
+2026-12-31 18:50:38.537 Df chronod[437:814c] [com.apple.chrono:extensions] Updated extension: <WidgetExtension - identifier: me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget, version: 313, containerVersion: 313, lastModifiedDate: 1970-01-01T00:00:00Z isInternal: false>, now with pluginUUID D9469BDA-61DC-4FA7-A0C4-65EC8AC7BDDB, (was CD07DE6A-223F-4BB3-8B4F-EC3CB0D32DC5)
+2026-12-31 18:50:38.540 Df tccd[147:71b0] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=157.153, attribution={accessing={TCCDProcess: identifier=me.bradcowdrey.comridian, pid=10487, auid=501, euid=501, binary_path=/Applications/Meridian.app/Contents/MacOS/Meridian}, requesting={TCCDProcess: identifier=com.apple.WindowServer, pid=157, auid=88, euid=88, binary_path=/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer}, },
+2026-12-31 18:50:38.540 Df tccd[147:71b0] [com.apple.TCC:access] requestor: TCCDProcess: identifier=com.apple.WindowServer, pid=157, auid=88, euid=88, binary_path=/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer is checking access for accessor TCCDProcess: identifier=me.bradcowdrey.comridian, pid=10487, auid=501, euid=501, binary_path=/Applications/Meridian.app/Contents/MacOS/Meridian
+2026-12-31 18:50:38.540 Df chronod[437:814c] [com.apple.chrono:extensions-verbose] Updated extensions: [<WidgetExtension - identifier: me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget, version: 313, containerVersion: 313, lastModifiedDate: 1970-01-01T00:00:00Z isInternal: false>]
+2026-12-31 18:50:38.540 Df chronod[437:a81] [com.apple.chrono:timeline] Reload requested for me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget as budgeted: false for reason: extensionChanged
+2026-12-31 18:50:38.540 Df tccd[147:71b0] [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=157.153, subject=me.bradcowdrey.comridian,
+2026-12-31 18:50:38.540 Df chronod[437:814d] [com.apple.chrono:networkAuthorizations] Processing extensions added or updated: [me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget]
+2026-12-31 18:50:38.541 Df chronod[437:80fa] [com.apple.chrono:stateCapture] [state-capture] StateCaptureEntry created with title: Descriptors[me.bradcowdrey.comridian.widget]
+2026-12-31 18:50:38.541 Df chronod[437:80fa] [com.apple.chrono:stateCapture] [state-capture] added StateCaptureItem with title: Descriptors[me.bradcowdrey.comridian.widget], identifier: me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget
+2026-12-31 18:50:38.541 Df chronod[437:80fa] [com.apple.chrono:descriptor] Queuing extension added events: me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget
+2026-12-31 18:50:38.541 E  chronod[437:80fa] [com.apple.chrono:descriptor] Requested to add extension, but purging instead because we shouldn't cache it: <WidgetExtension - identifier: me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget, version: 313, containerVersion: 313, lastModifiedDate: 1970-01-01T00:00:00Z isInternal: false> - isInternal? false
+2026-12-31 18:50:38.541 Df chronod[437:80fa] [com.apple.chrono:descriptor] Purging descriptors for extensions: [me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget]
+2026-12-31 18:50:38.541 Df tccd[147:71b0] [com.apple.TCC:access] -[TCCDAccessIdentity staticCode]: static code for: identifier me.bradcowdrey.comridian, type: 0: 0x68636c000 at /Applications/Meridian.app
+2026-12-31 18:50:38.541 Df chronod[437:80fa] [com.apple.chrono:database] Clearing descriptor cache for me.bradcowdrey.comridian.widget
+2026-12-31 18:50:38.545 Df tccd[147:80ab] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=157.154, attribution={accessing={TCCDProcess: identifier=me.bradcowdrey.comridian, pid=10487, auid=501, euid=501, binary_path=/Applications/Meridian.app/Contents/MacOS/Meridian}, requesting={TCCDProcess: identifier=com.apple.WindowServer, pid=157, auid=88, euid=88, binary_path=/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer}, },
+2026-12-31 18:50:38.545 Df tccd[147:80ab] [com.apple.TCC:access] requestor: TCCDProcess: identifier=com.apple.WindowServer, pid=157, auid=88, euid=88, binary_path=/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer is checking access for accessor TCCDProcess: identifier=me.bradcowdrey.comridian, pid=10487, auid=501, euid=501, binary_path=/Applications/Meridian.app/Contents/MacOS/Meridian
+2026-12-31 18:50:38.546 Df tccd[147:80ab] [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=157.154, subject=me.bradcowdrey.comridian,
+2026-12-31 18:50:38.546 Df tccd[147:80ab] [com.apple.TCC:access] -[TCCDAccessIdentity staticCode]: static code for: identifier me.bradcowdrey.comridian, type: 0: 0x68636c000 at /Applications/Meridian.app
+2026-12-31 18:50:38.561 Df launchservicesd[122:839d] [com.apple.launchservices:cas] CHECKIN:0x0-0x35035 10487 me.bradcowdrey.comridian
+2026-12-31 18:50:38.561 Df runningboardd[150:8394] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] from originator [osservice<com.apple.coreservices.launchservicesd>:122] with description <RBSAssertionDescriptor| "uielement:10487" ID:150-122-687 target:10487 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.launchservicesd" name:"RoleUserInteractive" sourceEnvironment:"(null)">
+	]>
+2026-12-31 18:50:38.561 Df runningboardd[150:8394] [com.apple.runningboard:ttl] Assertion 150-122-687 (target:[app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]) will be created as active
+2026-12-31 18:50:38.561 Df runningboardd[150:8394] [com.apple.runningboard:ttl] Invalidating assertion 150-122-686 (target:[app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]) from originator [osservice<com.apple.coreservices.launchservicesd>:122]
+2026-12-31 18:50:38.575 Df gamepolicyd[9103:748b] [com.apple.runningboard:monitor] Received state update for 10487 (app<application.me.bradcowdrey.comridian.3585751.3585756(501)>, running-active-NotVisible
+2026-12-31 18:50:38.577 Df distnoted[287:80a9] [com.apple.distnoted:diagnostic] register name: com.apple.xctest.FakeForceTouchDevice object: me.bradcowdrey.comridian token: 200000001f pid: 10487
+2026-12-31 18:50:38.664 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 18:50:38.664 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 18:50:38.664 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring GPU update because this process is not GPU managed
+2026-12-31 18:50:38.664 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 18:50:38.664 Df runningboardd[150:7b3f] [com.apple.runningboard:monitor] Calculated state for app<application.me.bradcowdrey.comridian.3585751.3585756(501)>: running-active (role: UserInteractive) (endowments: <private>)
+2026-12-31 18:50:38.665 Df gamepolicyd[9103:748b] [com.apple.runningboard:monitor] Received state update for 10487 (app<application.me.bradcowdrey.comridian.3585751.3585756(501)>, running-active-NotVisible
+2026-12-31 18:50:38.686 Df tccd[147:83ad] [com.apple.TCC:access] -[TCCDAccessIdentity staticCode]: static code for: identifier me.bradcowdrey.comridian, type: 0: 0x68636f900 at /Applications/Meridian.app
+2026-12-31 18:50:38.695 E  tccd[147:83ad] [com.apple.TCC:access] Prompting policy for hardened runtime; service: kTCCServiceAppleEvents requires entitlement com.apple.security.automation.apple-events but it is missing for accessing={TCCDProcess: identifier=me.bradcowdrey.comridian, pid=10487, auid=501, euid=501, binary_path=/Applications/Meridian.app/Contents/MacOS/Meridian}, requesting={TCCDProcess: identifier=com.apple.appleeventsd, pid=184, auid=55, euid=55, binary_path=/System/Library/CoreServices/appleeventsd},
+2026-12-31 18:50:38.713 Df distnoted[287:80a9] [com.apple.distnoted:diagnostic] register name: com.apple.nsquiet_safe_quit_give_reason object: me.bradcowdrey.comridian token: 4200000047 pid: 10487
+2026-12-31 18:50:38.727 Df linkd[484:3ed1] [com.apple.appintents:General] Queuing notification for LNAppShortcutsChangedNotification updating: ["me.bradcowdrey.comridian"]
+2026-12-31 18:50:38.737 Df linkd[484:7472] [com.apple.appintents:General] Queuing notification for LNMetadataChangedNotification added: ["me.bradcowdrey.comridian"], removed: []
+2026-12-31 18:50:38.776 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] from originator [osservice<com.apple.WindowServer(88)>:157] with description <RBSAssertionDescriptor| "AppDrawing" ID:150-157-688 target:10487 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.appnap" name:"AppDrawing" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+	]>
+2026-12-31 18:50:38.776 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] Assertion 150-157-688 (target:[app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]) will be created as active
+2026-12-31 18:50:38.776 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 18:50:38.776 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 18:50:38.776 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring GPU update because this process is not GPU managed
+2026-12-31 18:50:38.776 Df runningboardd[150:8394] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 18:50:38.777 Df runningboardd[150:8394] [com.apple.runningboard:monitor] Calculated state for app<application.me.bradcowdrey.comridian.3585751.3585756(501)>: running-active (role: UserInteractive) (endowments: <private>)
+2026-12-31 18:50:38.785 Df runningboardd[150:8393] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] from originator [osservice<com.apple.WindowServer(88)>:157] with description <RBSAssertionDescriptor| "AppVisible" ID:150-157-689 target:10487 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.appnap" name:"AppVisible" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+	]>
+2026-12-31 18:50:38.785 Df runningboardd[150:8393] [com.apple.runningboard:ttl] Assertion 150-157-689 (target:[app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]) will be created as active
+2026-12-31 18:50:38.786 Df runningboardd[150:7b40] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 18:50:38.786 Df runningboardd[150:7b40] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 18:50:38.786 Df runningboardd[150:7b40] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring GPU update because this process is not GPU managed
+2026-12-31 18:50:38.786 Df runningboardd[150:7b40] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 18:50:38.786 Df runningboardd[150:8393] [com.apple.runningboard:monitor] Calculated state for app<application.me.bradcowdrey.comridian.3585751.3585756(501)>: running-active (role: UserInteractive) (endowments: <private>)
+2026-12-31 18:50:38.787 Df gamepolicyd[9103:7492] [com.apple.runningboard:monitor] Received state update for 10487 (app<application.me.bradcowdrey.comridian.3585751.3585756(501)>, running-active-NotVisible
+2026-12-31 18:50:38.788 Df gamepolicyd[9103:748b] [com.apple.runningboard:monitor] Received state update for 10487 (app<application.me.bradcowdrey.comridian.3585751.3585756(501)>, running-active-NotVisible
+2026-12-31 18:50:38.810 Df runningboardd[150:8394] [com.apple.runningboard:ttl] Acquiring assertion targeting [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] from originator [osservice<com.apple.WindowServer(88)>:157] with description <RBSAssertionDescriptor| "FUSBProcessWindowState: visible" ID:150-157-690 target:10487 attributes:[
+	<RBSDomainAttribute| domain:"com.apple.fuseboard" name:"Visible" sourceEnvironment:"(null)">,
+	<RBSAcquisitionCompletionAttribute| policy:AfterApplication>
+	]>
+2026-12-31 18:50:38.810 Df runningboardd[150:8394] [com.apple.runningboard:ttl] Assertion 150-157-690 (target:[app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487]) will be created as active
+2026-12-31 18:50:38.810 Df runningboardd[150:7b3f] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 18:50:38.810 Df runningboardd[150:7b3f] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 18:50:38.810 Df runningboardd[150:7b3f] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring GPU update because this process is not GPU managed
+2026-12-31 18:50:38.810 Df runningboardd[150:7b3f] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 18:50:38.810 Df runningboardd[150:7b3f] [com.apple.runningboard:ttl] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] visiblity is yes
+2026-12-31 18:50:38.810 Df runningboardd[150:8393] [com.apple.runningboard:monitor] Calculated state for app<application.me.bradcowdrey.comridian.3585751.3585756(501)>: running-active (role: UserInteractive) (endowments: <private>)
+2026-12-31 18:50:38.811 Df gamepolicyd[9103:7492] [com.apple.runningboard:monitor] Received state update for 10487 (app<application.me.bradcowdrey.comridian.3585751.3585756(501)>, running-active-NotVisible
+2026-12-31 18:50:42.711 Df linkd[484:7472] [com.apple.appintents:General] Queuing notification for LNAppShortcutsChangedNotification updating: ["me.bradcowdrey.comridian"]
+2026-12-31 18:50:42.712 Df linkd[484:3ed1] [com.apple.appintents:General] Queuing notification for LNMetadataChangedNotification added: [], removed: ["me.bradcowdrey.comridian"]
+2026-12-31 18:50:42.737 Df lsd[304:8123] [com.apple.appinstallation:TransactionLog] me.bradcowdrey.comridian/Unknown Persona:5:5:1:1:Building bundle record for app
+2026-12-31 18:50:42.737 Df lsd[304:8123] [com.apple.appinstallation:TransactionLog] me.bradcowdrey.comridian/Unknown Persona:5:5:2:1:Built bundle record for app
+2026-12-31 18:50:42.744 Df lsd[304:8123] [com.apple.appinstallation:TransactionLog] me.bradcowdrey.comridian/Unknown Persona:5:4:2:1:_LSServerRegisterItemInfo result = 0
+2026-12-31 18:50:42.770 Df dmd[310:77d] Received xpc stream event (distributed notification matching) with name: com.apple.LaunchServices.applicationRegistered user info: {
+    CFBundleDisplayName = Meridian;
+    bundleIDs =     (
+        "me.bradcowdrey.comridian"
+    );
+    isForcedUpdate = 1;
+    isPlaceholder = 0;
+}
+2026-12-31 18:50:43.283 Df linkd[484:844e] [com.apple.appintents:General] Queuing notification for LNAppShortcutsChangedNotification updating: ["me.bradcowdrey.comridian"]
+2026-12-31 18:50:43.312 Df linkd[484:844e] [com.apple.appintents:General] Queuing notification for LNMetadataChangedNotification added: ["me.bradcowdrey.comridian"], removed: []
+2026-12-31 18:50:44.391 Df runningboardd[150:8394] [com.apple.runningboard:assertion] Assertion did invalidate due to timeout: 150-150-685 (target:[app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487])
+2026-12-31 18:50:44.499 Df runningboardd[150:7b40] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring jetsam update because this process is not memory-managed
+2026-12-31 18:50:44.499 Df runningboardd[150:7b40] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring suspend because this process is not lifecycle managed
+2026-12-31 18:50:44.499 Df runningboardd[150:7b40] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring GPU update because this process is not GPU managed
+2026-12-31 18:50:44.499 Df runningboardd[150:7b40] [com.apple.runningboard:process] [app<application.me.bradcowdrey.comridian.3585751.3585756(501)>:10487] Ignoring memory limit update because this process is not memory-managed
+2026-12-31 18:50:44.499 Df runningboardd[150:7b40] [com.apple.runningboard:monitor] Calculated state for app<application.me.bradcowdrey.comridian.3585751.3585756(501)>: running-active (role: UserInteractive) (endowments: <private>)
+2026-12-31 18:50:44.500 Df gamepolicyd[9103:748b] [com.apple.runningboard:monitor] Received state update for 10487 (app<application.me.bradcowdrey.comridian.3585751.3585756(501)>, running-active-NotVisible
+2026-12-31 18:51:05.850 A  MeridianWidget[11010:8912] (libsystem_secinit.dylib) AppSandbox
+2026-12-31 18:51:05.851 Df secinitd[319:7b45] MeridianWidget[11010]: root path for bundle "<private>" of main executable "<private>"
+2026-12-31 18:51:06.024 Df secinitd[319:7b45] MeridianWidget[11010]: AppSandbox request successful
+2026-12-31 18:51:06.027 Df MeridianWidget[11010:8912] [com.apple.extensionkit:default] Extension `/Applications/Meridian.app/Contents/PlugIns/MeridianWidget.appex/Contents/MacOS/MeridianWidget` of type: `(null)` launched.
+2026-12-31 18:51:06.028 Df MeridianWidget[11010:8912] [com.apple.PlugInKit:lifecycle] Hello, I'm launching as euid = 501, uid = 501, personaid = -1, type = NOPERSONA, name = <unknown>
+2026-12-31 18:51:06.029 Df MeridianWidget[11010:8912] [com.apple.xpc:connection] [0x12d005940] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-31 18:51:06.031 E  MeridianWidget[11010:8912] [com.apple.os_debug_log:] assertion failed: 24H241: libxpc.dylib + 101752 [D3682603-AC67-3242-82EB-1226B435BFF4]: 0x87
+2026-12-31 18:51:06.031 E  MeridianWidget[11010:8912] [com.apple.os_debug_log:] assertion failed: 24H241: libxpc.dylib + 101752 [D3682603-AC67-3242-82EB-1226B435BFF4]: 0x87
+2026-12-31 18:51:06.032 A  MeridianWidget[11010:8912] (libsystem_info.dylib) Retrieve User by ID
+2026-12-31 18:51:06.032 Df MeridianWidget[11010:8912] [com.apple.xpc:connection] [0x600002bfc000] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-31 18:51:06.032 Df MeridianWidget[11010:892b] [com.apple.xpc:connection] [0x600002bfc0f0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.agent
+2026-12-31 18:51:06.036 Df MeridianWidget[11010:8912] [com.apple.runningboard:connection] Initializing connection
+2026-12-31 18:51:06.036 Df MeridianWidget[11010:8912] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-31 18:51:06.036 Df MeridianWidget[11010:892b] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-31 18:51:06.036 Df MeridianWidget[11010:892b] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-31 18:51:06.036 Df MeridianWidget[11010:892b] [com.apple.xpc:connection] [0x600002bf0000] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-31 18:51:06.036 Df runningboardd[150:843a] [com.apple.runningboard:process] Resolved pid 11010 to [anon<MeridianWidget>(501):11010]
+2026-12-31 18:51:06.038 Df runningboardd[150:843a] [com.apple.runningboard:process] [anon<MeridianWidget>(501):11010] is not RunningBoard jetsam managed.
+2026-12-31 18:51:06.038 Df runningboardd[150:843a] [com.apple.runningboard:process] [anon<MeridianWidget>(501):11010] This process will not be managed.
+2026-12-31 18:51:06.038 Df runningboardd[150:843a] [com.apple.runningboard:ttl] Now tracking process: [anon<MeridianWidget>(501):11010]
+2026-12-31 18:51:06.039 Df runningboardd[150:843a] [com.apple.runningboard:connection] Setting client for [anon<MeridianWidget>(501):11010] as ready
+2026-12-31 18:51:06.039 Df gamepolicyd[9103:839c] [com.apple.runningboard:process] Hit the server for a process handle f9ed64200002b02 that resolved to: [anon<MeridianWidget>(501):11010]
+2026-12-31 18:51:06.039 Df gamepolicyd[9103:839c] [com.apple.runningboard:monitor] Received state update for 11010 (anon<MeridianWidget>(501), running-NotVisible
+2026-12-31 18:51:06.039 Df MeridianWidget[11010:892b] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-31 18:51:06.039 Df MeridianWidget[11010:892b] [com.apple.runningboard:connection] Identity resolved as anon<MeridianWidget>(501)
+2026-12-31 18:51:06.039 E  MeridianWidget[11010:8912] [com.apple.PlugInKit:subsystems] Bootstrapping; external subsystem UIKit_PKSubsystem refused setup
+2026-12-31 18:51:06.039 Df MeridianWidget[11010:8912] [com.apple.PlugInKit:lifecycle] Bootstrapping; Bootstrap complete. Ready for handshake from host.
+2026-12-31 18:51:06.041 E  MeridianWidget[11010:8912] [com.apple.os_debug_log:] assertion failed: 24H241: libxpc.dylib + 250440 [D3682603-AC67-3242-82EB-1226B435BFF4]: 0x87
+2026-12-31 18:51:06.044 Df runningboardd[150:8864] [com.apple.runningboard:process] [anon<MeridianWidget>(501):11010] termination reported by proc_exit
+2026-12-31 18:51:06.045 Df runningboardd[150:843a] [com.apple.runningboard:process] XPC connection invalidated: [anon<MeridianWidget>(501):11010]
+2026-12-31 18:51:06.151 Df runningboardd[150:843a] [com.apple.runningboard:process] Removing process: [anon<MeridianWidget>(501):11010]
+2026-12-31 18:51:06.151 Df runningboardd[150:843a] [com.apple.runningboard:general] removeJobWithInstance called for identity without existing job [anon<MeridianWidget>(501):11010]
+2026-12-31 18:51:06.151 Df runningboardd[150:843a] [com.apple.runningboard:process] Removing assertions for terminated process: [anon<MeridianWidget>(501):11010]
+2026-12-31 18:51:06.152 Df gamepolicyd[9103:8865] [com.apple.runningboard:monitor] Received state update for 11010 (anon<MeridianWidget>(501), none-NotVisible
+2026-12-31 18:51:09.906 Df log[11252:8b17] [com.apple.log:] log run noninteractively, parent: 10484 (bash), args: 'log' 'show' '--start' '2026-12-31 18:50:38' '--style' 'compact' '--predicate' 'eventMessage CONTAINS[c] "comridian" OR eventMessage CONTAINS[c] "MeridianWidget" OR process == "MeridianWidget"'
+== chronod errors
+Timestamp               Ty Process[PID:TID]
+2026-12-31 18:50:38.541 E  chronod[437:80fa] [com.apple.chrono:descriptor] Requested to add extension, but purging instead because we shouldn't cache it: <WidgetExtension - identifier: me.bradcowdrey.comridian::me.bradcowdrey.comridian.widget, version: 313, containerVersion: 313, lastModifiedDate: 1970-01-01T00:00:00Z isInternal: false> - isInternal? false
+== crash reports
+== widget binary (Xcode build)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 3502.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+	/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents (compatibility version 0.0.0, current version 227.19.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 3502.1.255)
+	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1889.5.3)
+	/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI (compatibility version 1.0.0, current version 6.5.4)
+	/System/Library/Frameworks/WidgetKit.framework/Versions/A/WidgetKit (compatibility version 1.0.0, current version 537.6.13)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 1.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)
+	/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 2.0.0, weak)
+	/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 44.0.1, weak)
+	/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 310.100.8, weak)
+	/usr/lib/swift/libswiftDataDetection.dylib (compatibility version 1.0.0, current version 801.2.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 54.0.0, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)
+	/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 368.12.0, weak)
+	/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 8.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 940.4.0, weak)
+	/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 4.0.0, weak)
+	/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 840.8.0, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 69.120.3, weak)
+	/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 1.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1062.100.1)
+	/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 21.0.0, weak)
+_$s7SwiftUI12WidgetBundleP0C3KitE4mainyyFZ
+_NSExtensionMain
+-- Info.plist keys (Xcode build)
+{
+  "BuildMachineOSBuild" => "24H241"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Meridian"
+  "CFBundleExecutable" => "MeridianWidget"
+  "CFBundleIdentifier" => "me.bradcowdrey.comridian.widget"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "MeridianWidget"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "0.0.0-selftest"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "313"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "24F74"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "15.5"
+  "DTSDKBuild" => "24F74"
+  "DTSDKName" => "macosx15.5"
+  "DTXcode" => "1640"
+  "DTXcodeBuild" => "16F6"
+  "LSMinimumSystemVersion" => "14.0"
+  "NSExtension" => {
+    "NSExtensionPointIdentifier" => "com.apple.widgetkit-extension"
+  }
+  "NSHumanReadableCopyright" => "© 2026 Bradley Cowdrey · bradcowdrey.com"
+}
+== registration log
+2026-12-31 18:50:38 +0000 refreshing widget registration for /Applications/Meridian.app
+unregister /Users/runner/work/meridian/meridian/dist/Meridian.app: 0
+register app: 0
+register widget: 0
+enable widget: 0
+restart widget service: 0
+== registered Meridian copies
+   1 path:                       /Applications/Meridian.app (0x3dc4)
